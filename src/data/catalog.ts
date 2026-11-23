@@ -14,9 +14,9 @@ export const BRAND_CONFIG: BrandConfigData = {
   businessName: "Ely’s Charcuterie",
   founderName: 'Elianne Lafuente',
   city: 'Louisville, Kentucky',
-  // Official WhatsApp number (+1 502-345-4063) & Instagram handle
-  whatsappNumber: '15023454063',
-  whatsappDisplay: '+1 (502) 345-4063',
+  // Official WhatsApp number (+1 502-240-8862) & Instagram handle
+  whatsappNumber: '15022408862',
+  whatsappDisplay: '+1 (502) 240-8862',
   instagramHandle: '@elyscharcuterie',
   instagramUrl: 'https://instagram.com/',
   email: 'elyscharcuteria@gmail.com',

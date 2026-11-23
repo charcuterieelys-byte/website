@@ -39,6 +39,18 @@ export function formatHalfUsdPrice(priceStr?: string): string | null {
   return Number.isInteger(half) ? `$${half}` : `$${half.toFixed(2)}`;
 }
 
+export function normalizeBrandConfig(cfg?: Partial<BrandConfigData>): BrandConfigData {
+  const merged: BrandConfigData = {
+    ...BRAND_CONFIG,
+    ...(cfg || {}),
+  };
+  if (merged.whatsappNumber === '15023454063' || merged.whatsappDisplay?.includes('345-4063')) {
+    merged.whatsappNumber = BRAND_CONFIG.whatsappNumber;
+    merged.whatsappDisplay = BRAND_CONFIG.whatsappDisplay;
+  }
+  return merged;
+}
+
 export function getDefaultCmsState(): CmsState {
   return {
     version: CMS_SCHEMA_VERSION,
@@ -68,7 +80,7 @@ export function loadLocalCmsState(): CmsState {
       gallery: parsed.gallery,
       brandConfig: {
         ...BRAND_CONFIG,
-        ...(parsed.brandConfig || {}),
+        ...normalizeBrandConfig(parsed.brandConfig),
       },
     };
   } catch {
@@ -122,7 +134,7 @@ export async function fetchCloudCmsState(): Promise<CmsState | null> {
           gallery: data.gallery,
           brandConfig: {
             ...BRAND_CONFIG,
-            ...(data.brandConfig || {}),
+            ...normalizeBrandConfig(data.brandConfig),
           },
         };
         saveLocalCmsState(merged);
@@ -150,7 +162,7 @@ export async function fetchCloudCmsState(): Promise<CmsState | null> {
           gallery: data.gallery,
           brandConfig: {
             ...BRAND_CONFIG,
-            ...(data.brandConfig || {}),
+            ...normalizeBrandConfig(data.brandConfig),
           },
         };
         saveLocalCmsState(merged);

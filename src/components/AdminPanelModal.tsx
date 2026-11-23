@@ -1170,7 +1170,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#841F17] mb-1">
-                        WhatsApp Visible (Ej: +1 (502) 345-4063)
+                        WhatsApp Visible (Ej: +1 (502) 240-8862)
                       </label>
                       <input
                         type="text"
