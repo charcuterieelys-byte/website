@@ -19,13 +19,21 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
+    let introDone = false;
     const onScroll = () => {
       setScrolled(window.scrollY > 40);
-      setShowNavLogo(window.scrollY > 180);
+      setShowNavLogo(introDone || window.scrollY > 60);
     };
+    const timer = window.setTimeout(() => {
+      introDone = true;
+      setShowNavLogo(true);
+    }, 2350);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   const navItems = [

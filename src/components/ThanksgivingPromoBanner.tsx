@@ -15,24 +15,9 @@ export const ThanksgivingPromoBanner: React.FC<
   const [modalOpen, setModalOpen] = useState(false);
   const [showFullPoster, setShowFullPoster] = useState(false);
 
-  // Open automatically when entering the page (once per browser session)
+  // Keep seasonal promo accessible via bottom-left pill without interrupting the opening logo -> Hero reveal
   useEffect(() => {
-    let timer: number | undefined;
-    try {
-      const alreadySeen = sessionStorage.getItem(PROMO_DISMISSED_KEY);
-      if (!alreadySeen) {
-        timer = window.setTimeout(() => {
-          setModalOpen(true);
-        }, 700);
-      }
-    } catch {
-      timer = window.setTimeout(() => {
-        setModalOpen(true);
-      }, 700);
-    }
-    return () => {
-      if (timer) window.clearTimeout(timer);
-    };
+    // Auto-popup intentionally disabled so the animated rose logo & Ely Hero open cleanly
   }, []);
 
   useEffect(() => {

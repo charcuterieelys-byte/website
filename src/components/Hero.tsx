@@ -1,11 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Language } from '../types/catalog';
-import { HERO_CONTENT, PRODUCTS } from '../data/catalog';
+import { BRAND_CONFIG, HERO_CONTENT } from '../data/catalog';
 import { AnimatedVerticalLogo } from './AnimatedVerticalLogo';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface HeroProps {
   lang: Language;
@@ -19,26 +16,29 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenOrderModal }) => {
   const frameBorderRef = useRef<HTMLDivElement>(null);
   const logoMetaRef = useRef<HTMLDivElement>(null);
   const mainStageRef = useRef<HTMLDivElement>(null);
-  const productWrapRef = useRef<HTMLDivElement>(null);
+  const portraitWrapRef = useRef<HTMLDivElement>(null);
   const shadowRef = useRef<HTMLDivElement>(null);
   const textWrapRef = useRef<HTMLDivElement>(null);
+  const footerBarRef = useRef<HTMLDivElement>(null);
 
   const content = HERO_CONTENT[lang];
-  // Featured hero real studio photograph: 03 Large Charcuterie Board
-  const featuredProduct = PRODUCTS[2] || PRODUCTS[0];
 
   useEffect(() => {
     if (!heroRef.current) return;
 
     const ctx = gsap.context(() => {
+      // Initial hidden state for Act II (Ely Editorial Hero)
+      gsap.set(mainStageRef.current, { autoAlpha: 0 });
+      gsap.set(portraitWrapRef.current, { y: 36, scale: 0.94, opacity: 0 });
+      gsap.set(shadowRef.current, { scale: 0.7, opacity: 0 });
+      gsap.set(textWrapRef.current, { y: 24, opacity: 0 });
+      gsap.set(footerBarRef.current, { opacity: 0, y: 10 });
+
       // =====================================================================
-      // 1. EXACT BRAND REVEAL REEL FINALE CHOREOGRAPHY (ACT I GRAND LOGO BLOOM)
-      //    - Oversized watermark rose rotates & scales in (-20deg -> 6deg)
-      //    - Delicate cream frame border expands smoothly
-      //    - 11 Burgundy Rose petals (.fin-petal-path) spiral & unfold with elastic back.out(1.45)
-      //    - 11 Arched "CHARCUTERIE" letters (.fin-arch-letter) fan in along the top arc
-      //    - 5 "Ely's" letters (.fin-elys-letter) rise into place with back.out(1.4)
-      //    - Whole lockup breathes subtly (scale: 0.97 -> 1.015)
+      // AUTOMATIC TWO-ACT OPENING SEQUENCE:
+      // 1) Flower logo petals + arched lettering bloom in cleanly (0.0s -> 1.85s)
+      // 2) Brief hold, then logo smoothly fades out automatically (2.05s -> 2.65s)
+      // 3) Ely's full editorial hero portrait + headline reveal seamlessly (2.40s -> 3.35s)
       // =====================================================================
       const introTl = gsap.timeline();
 
@@ -50,8 +50,8 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenOrderModal }) => {
           {
             rotation: 0,
             scale: 1,
-            opacity: 0.65,
-            duration: 2.6,
+            opacity: 0.55,
+            duration: 2.2,
             ease: 'sine.out',
           },
           0.05
@@ -65,10 +65,10 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenOrderModal }) => {
           {
             scale: 1,
             opacity: 1,
-            duration: 0.75,
+            duration: 0.65,
             ease: 'power2.out',
           },
-          0.15
+          0.1
         )
         .fromTo(
           '.fin-petal-path',
@@ -82,11 +82,11 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenOrderModal }) => {
             scale: 1,
             rotation: 0,
             opacity: 1,
-            duration: 0.78,
-            stagger: 0.045,
+            duration: 0.72,
+            stagger: 0.04,
             ease: 'back.out(1.45)',
           },
-          0.12
+          0.1
         )
         .fromTo(
           '.fin-arch-letter',
@@ -100,11 +100,11 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenOrderModal }) => {
             y: 0,
             opacity: 1,
             scale: 1,
-            duration: 0.52,
-            stagger: 0.04,
+            duration: 0.48,
+            stagger: 0.035,
             ease: 'back.out(1.5)',
           },
-          0.56
+          0.52
         )
         .fromTo(
           '.fin-elys-letter',
@@ -118,125 +118,100 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenOrderModal }) => {
             y: 0,
             opacity: 1,
             scale: 1,
-            duration: 0.56,
-            stagger: 0.075,
+            duration: 0.52,
+            stagger: 0.065,
             ease: 'back.out(1.4)',
           },
-          0.66
+          0.62
         )
         .fromTo(
           logoLockupWrapRef.current,
           { scale: 0.97 },
           {
-            scale: 1.015,
-            duration: 2.2,
+            scale: 1.02,
+            duration: 1.15,
             ease: 'sine.out',
           },
-          0.75
+          0.7
         )
         .fromTo(
           logoMetaRef.current,
-          { y: 18, opacity: 0 },
+          { y: 16, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            ease: 'power3.out',
+          },
+          0.95
+        )
+        // Act I exit: Logo smoothly dissolves on its own after the bloom completes
+        .to(
+          logoOvertureRef.current,
+          {
+            scale: 1.08,
+            y: -22,
+            autoAlpha: 0,
+            duration: 0.65,
+            ease: 'power2.inOut',
+            onComplete: () => {
+              if (logoOvertureRef.current) {
+                logoOvertureRef.current.style.display = 'none';
+              }
+            },
+          },
+          2.05
+        )
+        // Act II entrance: Reveal Ely's Editorial Hero Stage
+        .to(
+          mainStageRef.current,
+          {
+            autoAlpha: 1,
+            duration: 0.45,
+            ease: 'power2.out',
+          },
+          2.35
+        )
+        .to(
+          portraitWrapRef.current,
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.95,
+            ease: 'power3.out',
+          },
+          2.38
+        )
+        .to(
+          shadowRef.current,
+          {
+            scale: 1,
+            opacity: 0.85,
+            duration: 0.9,
+            ease: 'power3.out',
+          },
+          2.45
+        )
+        .to(
+          textWrapRef.current,
           {
             y: 0,
             opacity: 1,
             duration: 0.9,
             ease: 'power3.out',
           },
-          1.05
-        );
-
-      // Set initial hidden state for Act II (Editorial + 3D Floating Board)
-      gsap.set(mainStageRef.current, { autoAlpha: 0 });
-      gsap.set(productWrapRef.current, {
-        y: 64,
-        scale: 0.86,
-        opacity: 0,
-      });
-      gsap.set(shadowRef.current, { scale: 0.55, opacity: 0 });
-      gsap.set(textWrapRef.current, { y: 28, opacity: 0 });
-
-      // =====================================================================
-      // 2. TWO-ACT PINNED SCROLL CHOREOGRAPHY:
-      //    Act I (0.00 -> 0.30): Grand Animated SVG Logo scales forward & dissolves
-      //    Act II (0.18 -> 1.00): Editorial Headline + 3D Board enter & rotate 360° with scroll
-      // =====================================================================
-      const masterTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: 'top top',
-          end: '+=135%',
-          pin: true,
-          scrub: 0.5,
-        },
-      });
-
-      // Act I: Grand Logo Overture zooms gently toward viewer and dissolves
-      masterTl
-        .to(
-          logoOvertureRef.current,
-          {
-            scale: 1.22,
-            y: -44,
-            autoAlpha: 0,
-            duration: 0.3,
-            ease: 'power2.inOut',
-          },
-          0
+          2.48
         )
-        // Act II: Reveal Main Hero Stage container
         .to(
-          mainStageRef.current,
+          footerBarRef.current,
           {
-            autoAlpha: 1,
-            duration: 0.2,
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
             ease: 'power2.out',
           },
-          0.18
-        )
-        // Dimensional entrance of the floating charcuterie board
-        .to(
-          productWrapRef.current,
-          {
-            y: 0,
-            scale: 1,
-            opacity: 1,
-            duration: 0.32,
-            ease: 'power3.out',
-          },
-          0.18
-        )
-        .to(
-          shadowRef.current,
-          {
-            scale: 1,
-            opacity: 0.8,
-            duration: 0.32,
-            ease: 'power3.out',
-          },
-          0.2
-        )
-        // Smooth, complete entrance of Editorial Headline + Supporting Text + CTA
-        .to(
-          textWrapRef.current,
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.3,
-            ease: 'power3.out',
-          },
-          0.2
-        )
-        // Subtle poised lift while the 3D board completes its 360° rotation (0.52 -> 1.00)
-        .to(
-          productWrapRef.current,
-          {
-            y: -18,
-            scale: 1.04,
-            duration: 0.48,
-            ease: 'sine.inOut',
-          },
-          0.52
+          2.8
         );
     }, heroRef);
 
@@ -247,25 +222,22 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenOrderModal }) => {
     <section
       id="top"
       ref={heroRef}
-      className="relative z-10 h-[100dvh] w-full flex flex-col justify-between pt-24 pb-10 sm:pt-28 sm:pb-12 overflow-hidden studio-perspective"
+      className="relative z-10 min-h-[100dvh] w-full flex flex-col justify-between pt-20 pb-8 sm:pt-24 sm:pb-10 overflow-hidden"
     >
       {/* =====================================================================
-          ACT I — GRAND BRAND OVERTURE (ANIMATED SVG FROM BRAND REVEAL REEL FINALE)
-          Plays the exact petal-by-petal + letter-by-letter animation on load,
-          then scales & dissolves into Act II as the user scrolls
+          ACT I — GRAND BRAND OVERTURE (ANIMATED ROSE LOGO BLOOM)
+          Plays automatically on entry, then dissolves cleanly to reveal Ely's Hero
       ===================================================================== */}
       <div
         ref={logoOvertureRef}
-        className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 pointer-events-none select-none will-change-transform"
+        className="fixed inset-0 z-40 flex flex-col items-center justify-center px-6 bg-[#E7D095]/95 backdrop-blur-sm pointer-events-none select-none will-change-transform"
       >
-        {/* Delicate Cream Architectural Frame Border (#finale-frame-border) */}
         <div
           ref={frameBorderRef}
           aria-hidden="true"
-          className="absolute inset-4 sm:inset-7 lg:inset-9 rounded-[24px] sm:rounded-[28px] border-[1.5px] sm:border-2 border-[#FAF5EA]/55 pointer-events-none"
+          className="absolute inset-4 sm:inset-7 lg:inset-9 rounded-[24px] sm:rounded-[28px] border-[1.5px] sm:border-2 border-[#FAF5EA]/60 pointer-events-none"
         />
 
-        {/* Animated Inline SVG Vertical Lockup (#finale-lockup-wrap) */}
         <div
           ref={logoLockupWrapRef}
           className="relative z-10 w-[235px] sm:w-[315px] lg:w-[365px] aspect-[660/857] flex items-center justify-center drop-shadow-[0_14px_28px_rgba(96,26,18,0.10)] will-change-transform"
@@ -273,7 +245,6 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenOrderModal }) => {
           <AnimatedVerticalLogo className="w-full h-full" />
         </div>
 
-        {/* Editorial Atelier Signature & Scroll Prompt Below Grand Animated Logo */}
         <div
           ref={logoMetaRef}
           className="relative z-10 mt-6 sm:mt-8 flex flex-col items-center gap-2.5 text-center"
@@ -292,20 +263,19 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenOrderModal }) => {
       </div>
 
       {/* =====================================================================
-          ACT II — HERO EDITORIAL & 3D FLOATING CHARCUTERIE SCULPTURE
-          Emerges physically as the Grand Logo opens on scroll
+          ACT II — EDITORIAL HERO WITH ELY'S PORTRAIT
+          Emerges automatically right after the logo animation finishes
       ===================================================================== */}
       <div
         ref={mainStageRef}
-        className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-16 my-auto"
+        className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-16 my-auto py-4 sm:py-6"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Editorial Composition */}
           <div
             ref={textWrapRef}
-            className="lg:col-span-5 space-y-5 sm:space-y-6 text-center lg:text-left order-2 lg:order-1 will-change-transform"
+            className="lg:col-span-6 space-y-5 sm:space-y-6 text-center lg:text-left order-2 lg:order-1 will-change-transform"
           >
-            {/* Editorial Eyebrow with Warm Artisanal Ornament */}
             <div className="flex items-center justify-center lg:justify-start gap-2.5">
               <span aria-hidden="true" className="text-[#841F17] text-xs">
                 ✦
@@ -315,17 +285,14 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenOrderModal }) => {
               </span>
             </div>
 
-            {/* Large Editorial Headline in Signature Burgundy Red */}
-            <h1 className="font-serif font-normal text-4xl sm:text-6xl xl:text-[4.35rem] text-[#841F17] leading-[1.02] tracking-[-0.02em]">
+            <h1 className="font-serif font-normal text-4xl sm:text-6xl xl:text-[4.5rem] text-[#841F17] leading-[1.01] tracking-[-0.02em]">
               {content.headline}
             </h1>
 
-            {/* Supporting Text */}
             <p className="text-base sm:text-lg text-[#4A120E]/90 font-normal leading-relaxed max-w-md mx-auto lg:mx-0">
               {content.supportingText}
             </p>
 
-            {/* Primary & Secondary CTAs */}
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
               <a
                 href="#collection"
@@ -344,39 +311,39 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenOrderModal }) => {
             </div>
           </div>
 
-          {/* Right Floating 3D Charcuterie Sculpture (Scroll-Controlled 3D Rotation) */}
-          <div className="lg:col-span-7 relative flex flex-col items-center justify-center order-1 lg:order-2">
-            {/* Soft Warm Ivory Studio Backlight behind the floating board */}
+          {/* Right Editorial Hero Portrait of Ely with Charcuterie & Wine */}
+          <div className="lg:col-span-6 relative flex flex-col items-center justify-center order-1 lg:order-2">
+            {/* Soft Warm Ivory Studio Backlight */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute w-[80%] h-[80%] rounded-full blur-[80px] opacity-80"
+              className="pointer-events-none absolute w-[86%] h-[86%] rounded-full blur-[80px] opacity-85"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(250, 245, 232, 0.85) 0%, rgba(240, 224, 178, 0.4) 50%, transparent 76%)',
+                  'radial-gradient(circle, rgba(250, 245, 232, 0.88) 0%, rgba(240, 224, 178, 0.42) 52%, transparent 76%)',
               }}
             />
 
-            {/* Framed Real Studio Photograph of Signature Board (Not 3D) */}
             <div
-              ref={productWrapRef}
-              className="relative w-full max-w-[360px] sm:max-w-[480px] lg:max-w-[540px] flex items-center justify-center will-change-transform"
+              ref={portraitWrapRef}
+              className="relative w-full max-w-[340px] sm:max-w-[430px] lg:max-w-[470px] flex items-center justify-center will-change-transform"
             >
-              <div className="w-full bg-[#FAF6EC] p-2.5 sm:p-3.5 rounded-[5px] border border-[#841F17]/20 shadow-[0_24px_56px_rgba(84,24,16,0.18)]">
-                <div className="relative w-full aspect-square overflow-hidden rounded-[3px] bg-[#E7D095]/40">
+              <div className="w-full rounded-[6px] bg-[#FAF6EC] p-2.5 sm:p-3.5 border border-[#841F17]/22 shadow-[0_28px_64px_rgba(84,24,16,0.22)]">
+                <div className="relative w-full aspect-[2/3] max-h-[60dvh] sm:max-h-[70dvh] overflow-hidden rounded-[4px] bg-[#4A100B]">
                   <img
-                    src={featuredProduct.realPhotoSrc || featuredProduct.posterSrc}
-                    alt={featuredProduct.name[lang]}
-                    className="w-full h-full object-cover select-none"
+                    src="./images/real/ely-wine-portrait.jpg"
+                    alt={`${BRAND_CONFIG.founderName} — ${BRAND_CONFIG.businessName}`}
+                    className="w-full h-full object-cover object-top select-none"
                   />
+                  {/* Subtle editorial bottom caption scrim */}
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#2A0705]/45 via-transparent to-transparent" />
                 </div>
               </div>
             </div>
 
-            {/* Grounded 3D Studio Floor Shadow */}
             <div
               ref={shadowRef}
               aria-hidden="true"
-              className="w-[58%] h-7 -mt-3 rounded-full blur-2xl pointer-events-none"
+              className="w-[62%] h-7 -mt-3 rounded-full blur-2xl pointer-events-none"
               style={{
                 background:
                   'radial-gradient(ellipse at center, rgba(96, 26, 18, 0.34) 0%, rgba(96, 26, 18, 0.14) 55%, transparent 80%)',
@@ -386,8 +353,11 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenOrderModal }) => {
         </div>
       </div>
 
-      {/* Warm Artisanal Scroll Invitation (No technical HUD labels) */}
-      <div className="relative z-30 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-16 flex items-center justify-between text-[11px] font-medium tracking-[0.2em] uppercase text-[#841F17]/80">
+      {/* Bottom Editorial Signature Bar */}
+      <div
+        ref={footerBarRef}
+        className="relative z-30 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-16 flex items-center justify-between text-[11px] font-medium tracking-[0.2em] uppercase text-[#841F17]/80"
+      >
         <span>{content.scrollHint}</span>
         <span className="hidden sm:inline font-serif italic normal-case tracking-normal text-sm text-[#63150F]/85">
           {lang === 'en'
