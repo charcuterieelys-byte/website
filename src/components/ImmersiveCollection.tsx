@@ -72,7 +72,7 @@ export const ImmersiveCollection: React.FC<ImmersiveCollectionProps> = ({
           trigger: wrapperRef.current,
           pin: true,
           start: 'top top',
-          end: () => `+=${window.innerHeight * (totalProducts * 1.38)}`,
+          end: () => `+=${window.innerHeight * (totalProducts * 1.12)}`,
           scrub: 0.45,
           anticipatePin: 1,
           onUpdate: (self) => {

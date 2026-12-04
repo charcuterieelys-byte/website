@@ -10,7 +10,6 @@ import { PairingGuideSection } from './components/PairingGuideSection';
 import { GallerySection } from './components/GallerySection';
 import { MadeForGathering } from './components/MadeForGathering';
 import { TheElysExperience } from './components/TheElysExperience';
-import { CustomOrdersSection } from './components/CustomOrdersSection';
 import { Footer } from './components/Footer';
 import { OrderInquiryModal } from './components/OrderInquiryModal';
 import { AdminPanelModal } from './components/AdminPanelModal';
@@ -143,11 +142,8 @@ export function App() {
           onSelectOccasion={(occasionTitle) => handleOpenOrder(occasionTitle)}
         />
 
-        {/* 5. THE ELYS EXPERIENCE (BRAND STORY) */}
-        <TheElysExperience lang={lang} />
-
-        {/* 6. CUSTOM ORDERS */}
-        <CustomOrdersSection
+        {/* 5. THE ELYS EXPERIENCE (BRAND STORY + FINAL FOUNDER PORTRAIT) */}
+        <TheElysExperience
           lang={lang}
           onOpenOrderModal={() =>
             handleOpenOrder('Custom Charcuterie Experience')

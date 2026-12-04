@@ -2,7 +2,7 @@ const REPO_OWNER = 'charcuterieelys-byte';
 const REPO_NAME = 'website';
 const CMS_BRANCH = 'cms-data';
 const CMS_FILE_PATH = 'cms-state.json';
-const MIN_CMS_VERSION = 2;
+const MIN_CMS_VERSION = 3;
 
 const DEFAULT_STRIPE_QUOTE_LINK = 'https://buy.stripe.com/7sY4gsfiD5ydbfgcK648005';
 
@@ -53,11 +53,11 @@ const DEFAULT_PRODUCTS = [
     id: '04',
     slug: 'double-basket-presentation',
     name: {
-      es: 'Estación de Otoño 4" · Vino o Whisky Incluido',
-      en: 'Autumn Station 4" · Wine or Whiskey Included',
+      es: 'Tabla de Charcutería 4"',
+      en: 'Signature 4" Grazing Table Board',
     },
-    servings: { es: 'VINO O WHISKY INCLUIDO', en: 'WINE OR WHISKEY INCLUDED' },
-    price: { es: '$320', en: '$320' },
+    servings: { es: 'EVENTOS Y REUNIONES', en: 'EVENTS & GATHERINGS' },
+    price: { es: '$375', en: '$375' },
     stripePaymentLink: 'https://buy.stripe.com/4gMfZa1rN8Kpfvwh0m48003',
     isCustomQuote: false,
   },

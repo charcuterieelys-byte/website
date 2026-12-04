@@ -81,11 +81,11 @@ export const PRODUCTS: Product[] = [
     },
     name: {
       en: 'Small Charcuterie Board',
-      es: 'Tabla de Charcutería Pequeña',
+      es: 'Tabla de Charcutería Small',
     },
     description: {
-      en: 'An intimate arrangement of carefully selected cheeses, Italian cured meats, seasonal fruits and artisan accompaniments.',
-      es: 'Una composición íntima de quesos cuidadosamente seleccionados, embutidos artesanales, frutas frescas de estación y acompañamientos.',
+      en: 'An intimate round arrangement of carefully selected cheeses, Italian cured meats, seasonal berries, grapes, artisan crackers, honey and preserve.',
+      es: 'Una composición íntima y limpia con quesos selectos, embutidos italianos, frutos rojos, uvas, galletas artesanales, miel y mermelada.',
     },
     dimensions: {
       en: '12 INCHES',
@@ -101,27 +101,27 @@ export const PRODUCTS: Product[] = [
     },
     details: {
       en: [
-        'Hand-sculpted salami rose centerpiece',
-        'Artisanal cheeses, berries, grapes, crackers & honey',
+        'Curated cured meats, artisan cheeses & dark chocolate accents',
+        'Fresh berries, red grapes, crisp crackers, honey & jam',
       ],
       es: [
-        'Rosa central de salami esculpida a mano',
-        'Quesos selectos, frutos rojos, uvas, galletas y miel',
+        'Embutidos artesanales, quesos selectos y toques de chocolate',
+        'Frutos rojos frescos, uvas, galletas crujientes, miel y mermelada',
       ],
     },
     videoSrc: './videos/products/01-small-board.webm?v=bluekey1',
     videoFallbackMp4: './videos/products/01-small-board.mp4?v=bluekey1',
-    posterSrc: './images/products/01-small-board-poster.webp?v=bluekey1',
+    posterSrc: './images/real/01-small-board.jpg',
     realPhotoSrc: './images/real/01-small-board.jpg',
     category: 'boards',
-    orderUrl: '#custom-orders',
+    orderUrl: '#contact',
     stripePaymentLink: 'https://buy.stripe.com/dRm6oAgmH3q5dnoh0m48000',
     ctaLabel: {
       en: 'ORDER THIS BOARD',
       es: 'ORDENAR ESTA TABLA',
     },
     layoutAlign: 'left',
-    visualScale: 1.08,
+    visualScale: 1,
   },
   {
     id: '02',
@@ -136,11 +136,11 @@ export const PRODUCTS: Product[] = [
     },
     name: {
       en: 'Medium Charcuterie Board',
-      es: 'Tabla de Charcutería Mediana',
+      es: 'Tabla de Charcutería Medium',
     },
     description: {
-      en: 'A generous circular presentation designed for effortless gathering, featuring dual charcuterie roses, fine cheeses, fresh fruit and curated pairings.',
-      es: 'Una presentación circular generosa pensada para compartir sin esfuerzo, con doble rosa de charcutería, quesos finos, fruta fresca y acompañamientos.',
+      en: 'A generous circular presentation designed for effortless gathering, featuring sculpted salami rose, prosciutto centerpiece, fine cheeses, olives, chocolates and fresh fruit.',
+      es: 'Una presentación circular generosa pensada para compartir, con rosa de salami esculpida a mano, prosciutto, quesos finos, aceitunas, bombones y fruta fresca.',
     },
     dimensions: {
       en: '16 INCHES',
@@ -157,26 +157,26 @@ export const PRODUCTS: Product[] = [
     details: {
       en: [
         '16-inch circular presentation for 8–10 guests',
-        'Dual salami roses, brie wedges, cubed cheeses, nuts & seasonal fruit',
+        'Salami rose, prosciutto, aged cheeses, olives, nuts, honey & jam',
       ],
       es: [
         'Presentación circular de 16 pulgadas para 8–10 personas',
-        'Doble rosa de charcutería, cuñas de brie, quesos, nueces y fruta',
+        'Rosa de salami, prosciutto, quesos selectos, aceitunas, nueces, miel y mermelada',
       ],
     },
     videoSrc: './videos/products/02-medium-board.webm?v=bluekey1',
     videoFallbackMp4: './videos/products/02-medium-board.mp4?v=bluekey1',
-    posterSrc: './images/products/02-medium-board-poster.webp?v=bluekey1',
+    posterSrc: './images/real/02-medium-board.jpg',
     realPhotoSrc: './images/real/02-medium-board.jpg',
     category: 'boards',
-    orderUrl: '#custom-orders',
+    orderUrl: '#contact',
     stripePaymentLink: 'https://buy.stripe.com/7sY00c9Yjd0FbfgcK648001',
     ctaLabel: {
       en: 'ORDER THIS BOARD',
       es: 'ORDENAR ESTA TABLA',
     },
     layoutAlign: 'right',
-    visualScale: 1.12,
+    visualScale: 1,
   },
   {
     id: '03',
@@ -191,11 +191,11 @@ export const PRODUCTS: Product[] = [
     },
     name: {
       en: 'Large Charcuterie Board (18")',
-      es: 'Tabla de Charcutería Grande (18")',
+      es: 'Tabla de Charcutería Large (18")',
     },
     description: {
-      en: 'An abundant 18-inch centerpiece composition crafted for 12–15 guests, bringing together signature charcuterie roses, artisan cheeses, preserves and fresh fruit.',
-      es: 'Una composición abundante de 18 pulgadas pensada para 12–15 personas con charcutería de autor, quesos selectos, conservas y fruta fresca.',
+      en: 'An abundant 18-inch centerpiece composition crafted for 12–15 guests, bringing together signature dual charcuterie roses, cheese rose, artisan cheeses, olives, preserves and fresh fruit.',
+      es: 'Una composición abundante de 18 pulgadas pensada para 12–15 personas con doble rosa de salami, rosa de queso, quesos selectos, aceitunas, conservas y fruta fresca.',
     },
     dimensions: {
       en: '18 INCHES',
@@ -211,27 +211,27 @@ export const PRODUCTS: Product[] = [
     },
     details: {
       en: [
-        'Ceramic bowls for olives & preserves, signature honey jar & artisan cheeses',
-        'Note: Wooden board not included',
+        '18-inch abundant presentation for 12–15 guests',
+        'Dual salami roses, brie, artisan cheeses, olives, honey, jam & seasonal fruit',
       ],
       es: [
-        'Cuencos con aceitunas y mermelada, miel Ely’s y quesos selectos',
-        'Nota: Tabla de madera no incluida',
+        'Presentación abundante de 18 pulgadas para 12–15 personas',
+        'Doble rosa de salami, brie, quesos selectos, aceitunas, miel, mermelada y fruta fresca',
       ],
     },
     videoSrc: './videos/products/03-rectangular-board.webm?v=bluekey1',
     videoFallbackMp4: './videos/products/03-rectangular-board.mp4?v=bluekey1',
-    posterSrc: './images/products/03-rectangular-board-poster.webp?v=bluekey1',
-    realPhotoSrc: './images/real/03-rectangular-board.jpg',
+    posterSrc: './images/real/03-large-board.jpg',
+    realPhotoSrc: './images/real/03-large-board.jpg',
     category: 'boards',
-    orderUrl: '#custom-orders',
+    orderUrl: '#contact',
     stripePaymentLink: 'https://buy.stripe.com/6oU5kwb2n7Gl1EGh0m48002',
     ctaLabel: {
       en: 'ORDER THIS BOARD',
       es: 'ORDENAR ESTA TABLA',
     },
     layoutAlign: 'left',
-    visualScale: 1.15,
+    visualScale: 1,
   },
   {
     id: '04',
@@ -241,275 +241,52 @@ export const PRODUCTS: Product[] = [
       es: '04 / LA COLECCIÓN',
     },
     shortTitle: {
-      en: 'AUTUMN STATION · 4"',
-      es: 'ESTACIÓN DE OTOÑO · 4"',
+      en: '4" GRAZING BOARD',
+      es: 'TABLA DE 4"',
     },
     name: {
-      en: 'Autumn Station 4" · Wine or Whiskey Included',
-      es: 'Estación de Otoño 4" · Vino o Whisky Incluido',
+      en: 'Signature 4" Grazing Table Board',
+      es: 'Tabla de Charcutería 4"',
     },
     description: {
-      en: 'A luxury 4" Autumn Station presentation with a bottle of Wine or Whiskey included, pairing an abundant selection of cured meats, cheeses and fruits with a companion basket of crackers, honey and preserves.',
-      es: 'Estación de Otoño de 4" con botella de Vino o Whisky incluida, combinando una selección abundante de charcutería, quesos y frutas con una segunda cesta de galletas artesanales, miel y conservas.',
+      en: 'An impressive 4-foot statement grazing board overflowing with sculpted salami roses, prosciutto, fine cheeses, fresh caprese, seasonal fruits, olives, honey, preserves and artisan crackers.',
+      es: 'Una impactante tabla de 4 pies repleta de rosas de salami, prosciutto, quesos artesanales, ensalada caprese fresca, frutas de estación, aceitunas, miel, mermeladas y galletas.',
     },
     dimensions: {
-      en: 'AUTUMN STATION · 4"',
-      es: 'ESTACIÓN DE OTOÑO · 4"',
+      en: '4 FT GRAZING BOARD',
+      es: 'TABLA DE 4"',
     },
     servings: {
-      en: 'WINE OR WHISKEY INCLUDED',
-      es: 'VINO O WHISKY INCLUIDO',
+      en: 'EVENTS & GATHERINGS',
+      es: 'EVENTOS Y REUNIONES',
     },
     price: {
-      en: '$320',
-      es: '$320',
+      en: '$375',
+      es: '$375',
     },
     details: {
       en: [
-        'Includes bottle of Wine or Whiskey of your choice',
-        'Woven twin-basket display with dedicated cracker, honey & preserve basket',
+        'Full 4-foot grazing centerpiece crafted fresh for your event',
+        'Abundant cured meats, artisan cheeses, fresh fruit, caprese, olives & honey',
       ],
       es: [
-        'Incluye botella de Vino o Whisky a elección',
-        'Presentación en doble cesta tejida con cesta de galletas, miel y mermelada',
+        'Montaje completo en tabla de 4 pies elaborado fresco para tu evento',
+        'Abundante charcutería, quesos selectos, fruta fresca, caprese, aceitunas y miel',
       ],
     },
     videoSrc: './videos/products/04-double-basket.webm?v=bluekey1',
     videoFallbackMp4: './videos/products/04-double-basket.mp4?v=bluekey1',
-    posterSrc: './images/products/04-double-basket-poster.webp?v=bluekey1',
-    realPhotoSrc: './images/real/04-double-basket.jpg',
+    posterSrc: './images/real/04-tabla-4ft.jpg',
+    realPhotoSrc: './images/real/04-tabla-4ft.jpg',
     category: 'presentations',
-    orderUrl: '#custom-orders',
+    orderUrl: '#contact',
     stripePaymentLink: 'https://buy.stripe.com/4gMfZa1rN8Kpfvwh0m48003',
     ctaLabel: {
-      en: 'ORDER THIS PRESENTATION',
-      es: 'ORDENAR ESTA PRESENTACIÓN',
+      en: 'ORDER THIS BOARD',
+      es: 'ORDENAR ESTA TABLA',
     },
     layoutAlign: 'right',
-    visualScale: 1.14,
-  },
-  {
-    id: '05',
-    slug: 'individual-charcuterie-cups',
-    indexLabel: {
-      en: '05 / THE COLLECTION',
-      es: '05 / LA COLECCIÓN',
-    },
-    shortTitle: {
-      en: 'CUPS',
-      es: 'VASOS INDIVIDUALES',
-    },
-    name: {
-      en: 'Individual Charcuterie Cups',
-      es: 'Vasos Individuales de Charcutería',
-    },
-    description: {
-      en: 'Individual cup presentation crafted for effortless mingling at celebrations, corporate events and private toasts—each cup crowned with a signature salami rose, cheese skewers and fresh berries.',
-      es: 'Presentación en vasos individuales diseñada para disfrutar cómodamente en eventos, brindis y celebraciones; cada vaso coronado con una rosa de salami, brochetas de queso y frutos frescos.',
-    },
-    dimensions: {
-      en: 'INDIVIDUAL CUPS',
-      es: 'VASOS INDIVIDUALES',
-    },
-    servings: {
-      en: 'EVENTS & CELEBRATIONS',
-      es: 'EVENTOS Y CELEBRACIONES',
-    },
-    price: {
-      en: 'CUSTOM QUOTE',
-      es: 'A COTIZAR',
-    },
-    details: {
-      en: [
-        'Branded Ely’s Charcuterie cups',
-        'Individual salami rose, artisan cheese cubes, fresh berries & crackers',
-      ],
-      es: [
-        'Vasos con sello de marca Ely’s Charcuterie',
-        'Rosa individual de salami, cubos de queso, frutos rojos y galletas',
-      ],
-    },
-    videoSrc: './videos/products/05-charcuterie-cups.webm?v=bluekey1',
-    videoFallbackMp4: './videos/products/05-charcuterie-cups.mp4?v=bluekey1',
-    posterSrc: './images/products/05-charcuterie-cups-poster.webp?v=bluekey1',
-    realPhotoSrc: './images/real/05-charcuterie-cups.jpg',
-    category: 'individual',
-    orderUrl: '#custom-orders',
-    stripePaymentLink: 'https://buy.stripe.com/7sY4gsfiD5ydbfgcK648005',
-    isCustomQuote: true,
-    ctaLabel: {
-      en: 'ORDER CHARCUTERIE CUPS',
-      es: 'COTIZAR VASOS',
-    },
-    layoutAlign: 'left',
-    visualScale: 1.14,
-  },
-  {
-    id: '06',
-    slug: 'elys-snack-box',
-    indexLabel: {
-      en: '06 / THE COLLECTION',
-      es: '06 / LA COLECCIÓN',
-    },
-    shortTitle: {
-      en: 'SNACK BOX',
-      es: 'ELY’S SNACK BOX',
-    },
-    name: {
-      en: 'Ely’s Snack Box (2 Guests)',
-      es: 'Ely’s Snack Box (2 Personas)',
-    },
-    description: {
-      en: 'A refined rectangular kraft box with window lid crafted for 2 guests, thoughtfully arranged with sliced cheeses, cured meats, wooden bowl of olives, fresh fruit and sweet-savory bites.',
-      es: 'Caja rectangular kraft con ventana superior para 2 personas, cuidadosamente dispuesta con quesos laminados y en cubos, embutidos, cuenco de madera con aceitunas, fruta fresca y acompañamientos.',
-    },
-    dimensions: {
-      en: 'RECTANGULAR KRAFT BOX',
-      es: 'CAJA KRAFT RECTANGULAR',
-    },
-    servings: {
-      en: 'SERVES 2',
-      es: '2 PERSONAS',
-    },
-    price: {
-      en: 'CUSTOM QUOTE',
-      es: 'A COTIZAR',
-    },
-    details: {
-      en: [
-        'Curated for 2 people in a window-lid kraft gift box',
-        'Ideal for gifting, picnics & intimate moments',
-      ],
-      es: [
-        'Diseñada para 2 personas en caja kraft con ventana lista para regalar',
-        'Ideal para obsequios, picnics y detalles especiales',
-      ],
-    },
-    videoSrc: './videos/products/06-snack-box.webm?v=bluekey1',
-    videoFallbackMp4: './videos/products/06-snack-box.mp4?v=bluekey1',
-    posterSrc: './images/products/06-snack-box-poster.webp?v=bluekey1',
-    realPhotoSrc: './images/real/06-snack-box.jpg',
-    category: 'boxes',
-    orderUrl: '#custom-orders',
-    stripePaymentLink: 'https://buy.stripe.com/7sY4gsfiD5ydbfgcK648005',
-    isCustomQuote: true,
-    ctaLabel: {
-      en: 'ORDER SNACK BOX',
-      es: 'ORDENAR SNACK BOX',
-    },
-    layoutAlign: 'right',
-    visualScale: 1.1,
-  },
-  {
-    id: '07',
-    slug: 'celebration-brunch-box',
-    indexLabel: {
-      en: '07 / THE COLLECTION',
-      es: '07 / LA COLECCIÓN',
-    },
-    shortTitle: {
-      en: 'BRUNCH BOX',
-      es: 'DESAYUNOS · BRUNCH',
-    },
-    name: {
-      en: 'Personalized Breakfast & Brunch Box',
-      es: 'Desayunos Personalizados · Brunch Box',
-    },
-    description: {
-      en: 'A personalized breakfast and brunch presentation uniting filled artisan croissants, bottled beverages with bamboo lids, cured meats, cheeses, fresh seasonal fruits and sweet accompaniments.',
-      es: 'Desayunos personalizados y bandeja de brunch que reúne croissants rellenos, bebidas en frascos de vidrio con tapa de bambú, charcutería fina, quesos, frutas frescas y postres.',
-    },
-    dimensions: {
-      en: 'PERSONALIZED BRUNCH TRAY',
-      es: 'DESAYUNO PERSONALIZADO',
-    },
-    servings: {
-      en: 'CUSTOM BREAKFAST',
-      es: 'A TU MEDIDA',
-    },
-    price: {
-      en: 'UP TO $120',
-      es: 'HASTA $120',
-    },
-    details: {
-      en: [
-        'Personalized breakfasts up to $120 with drinks, croissants & charcuterie',
-        'Presented in a ribbon-wrapped wooden tray with personalized note card',
-      ],
-      es: [
-        'Desayunos personalizados hasta $120 con bebidas, croissants y charcutería',
-        'Presentada en bandeja de madera decorada con cinta y tarjeta personalizada',
-      ],
-    },
-    videoSrc: './videos/products/07-brunch-box.webm?v=bluekey1',
-    videoFallbackMp4: './videos/products/07-brunch-box.mp4?v=bluekey1',
-    posterSrc: './images/products/07-brunch-box-poster.webp?v=bluekey1',
-    realPhotoSrc: './images/real/07-brunch-box.jpg',
-    category: 'brunch',
-    orderUrl: '#custom-orders',
-    stripePaymentLink: 'https://buy.stripe.com/3cIbIUb2n2m13MO6lI48004',
-    ctaLabel: {
-      en: 'ORDER PERSONALIZED BRUNCH',
-      es: 'ORDENAR DESAYUNO',
-    },
-    layoutAlign: 'left',
-    visualScale: 1.12,
-  },
-  {
-    id: '08',
-    slug: 'corporate-mini-box',
-    indexLabel: {
-      en: '08 / THE COLLECTION',
-      es: '08 / LA COLECCIÓN',
-    },
-    shortTitle: {
-      en: 'CORPORATE MINI BOX',
-      es: 'CORPORATE MINI BOX',
-    },
-    name: {
-      en: 'Corporate Mini Box',
-      es: 'Corporate Mini Box',
-    },
-    description: {
-      en: 'Executive individual mini charcuterie boxes curated for corporate gifting, client appreciation, meetings and branded events in Louisville.',
-      es: 'Mini cajas ejecutivas de charcutería diseñadas para regalos corporativos, atención a clientes, reuniones de equipo y eventos empresariales.',
-    },
-    dimensions: {
-      en: 'CORPORATE MINI BOX',
-      es: 'MINI BOX CORPORATIVA',
-    },
-    servings: {
-      en: 'CORPORATE & EVENTS',
-      es: 'CORPORATIVO Y EVENTOS',
-    },
-    price: {
-      en: 'CUSTOM QUOTE',
-      es: 'A COTIZAR',
-    },
-    details: {
-      en: [
-        'Tailored for corporate events, client gifts & team gatherings',
-        'Custom volume pricing — request a quote for your event',
-      ],
-      es: [
-        'Ideal para eventos corporativos, regalos empresariales y reuniones',
-        'Precio a cotizar según cantidad de cajas y personalización',
-      ],
-    },
-    videoSrc: './videos/products/06-snack-box.webm?v=bluekey1',
-    videoFallbackMp4: './videos/products/06-snack-box.mp4?v=bluekey1',
-    posterSrc: './images/products/06-snack-box-poster.webp?v=bluekey1',
-    realPhotoSrc: './images/real/06-snack-box.jpg',
-    category: 'corporate',
-    orderUrl: '#custom-orders',
-    stripePaymentLink: 'https://buy.stripe.com/7sY4gsfiD5ydbfgcK648005',
-    isCustomQuote: true,
-    ctaLabel: {
-      en: 'QUOTE CORPORATE MINI BOX',
-      es: 'COTIZAR CORPORATE MINI BOX',
-    },
-    layoutAlign: 'right',
-    visualScale: 1.02,
+    visualScale: 1,
   },
 ];
 
@@ -552,7 +329,7 @@ export const OCCASIONS_DATA: OccasionItem[] = [
       en: 'Warm, tactile two-tier basket presentations and brunch spreads for daytime celebrations.',
       es: 'Cestas de dos niveles y propuestas de brunch para celebraciones llenas de ternura.',
     },
-    imageSrc: './images/real/04-double-basket.jpg',
+    imageSrc: './images/real/04-tabla-4ft.jpg',
   },
   {
     id: 'anniversaries',
@@ -649,33 +426,100 @@ export const INITIAL_GALLERY: GalleryItem[] = [
   {
     id: 'gal-01',
     title: {
-      es: 'Tabla Grande Rectangular 18"',
-      en: 'Large 18" Rectangular Board',
+      es: 'Tabla Large 18"',
+      en: 'Large 18" Charcuterie Board',
     },
     subtitle: {
       es: '12–15 personas · Doble rosa de salami, brie, miel Ely’s y frutos rojos',
       en: 'Serves 12–15 · Dual salami roses, brie, Ely’s honey & berries',
     },
     category: 'boards',
-    imageSrc: './images/real/03-rectangular-board.jpg',
+    imageSrc: './images/real/03-large-board.jpg',
     featured: true,
   },
   {
     id: 'gal-02',
     title: {
-      es: 'Doble Cesta de Dos Niveles',
-      en: 'Two-Tier Double Basket',
+      es: 'Tabla de Charcutería 4" ($375)',
+      en: '4" Signature Grazing Board ($375)',
     },
     subtitle: {
-      es: 'Vino o Whisky incluido · Presentación artesanal en mimbre',
-      en: 'Wine or Whiskey included · Artisanal wicker presentation',
+      es: 'Montaje completo de 4 pies para celebraciones, eventos y reuniones especiales',
+      en: 'Abundant 4-foot grazing display crafted for celebrations & private events',
     },
-    category: 'boards',
-    imageSrc: './images/real/04-double-basket.jpg',
+    category: 'events',
+    imageSrc: './images/real/04-tabla-4ft.jpg',
     featured: true,
   },
   {
     id: 'gal-03',
+    title: {
+      es: 'Tabla Medium 16"',
+      en: 'Medium 16" Circular Board',
+    },
+    subtitle: {
+      es: '8–10 personas · Rosa de salami, prosciutto, quesos selectos y bombones',
+      en: 'Serves 8–10 · Salami rose, prosciutto, fine cheeses & chocolates',
+    },
+    category: 'boards',
+    imageSrc: './images/real/02-medium-board.jpg',
+    featured: true,
+  },
+  {
+    id: 'gal-04',
+    title: {
+      es: 'Tabla Small 12"',
+      en: 'Small 12" Charcuterie Board',
+    },
+    subtitle: {
+      es: '4–6 personas · Embutidos italianos, quesos, uvas, miel y mermelada',
+      en: 'Serves 4–6 · Italian cured meats, cheeses, grapes, honey & jam',
+    },
+    category: 'boards',
+    imageSrc: './images/real/01-small-board.jpg',
+    featured: true,
+  },
+  {
+    id: 'gal-05',
+    title: {
+      es: 'Maridaje y Atelier Ely’s',
+      en: 'Ely’s Wine & Atelier Pairing',
+    },
+    subtitle: {
+      es: 'Elianne Lafuente curando cada tabla a mano para acompañar tu vino favorito',
+      en: 'Elianne Lafuente handcrafting every board to pair with your favorite wine',
+    },
+    category: 'events',
+    imageSrc: './images/real/ely-wine-portrait.jpg',
+  },
+  {
+    id: 'gal-06',
+    title: {
+      es: 'Detalles Artesanales y Miel',
+      en: 'Artisan Honey & Fresh Details',
+    },
+    subtitle: {
+      es: 'Miel natural, higos frescos, frutos rojos y almendras seleccionadas',
+      en: 'Natural honey, fresh figs, berries & hand-selected almonds',
+    },
+    category: 'boards',
+    imageSrc: './images/real/atelier-honey-board.jpg',
+  },
+  {
+    id: 'gal-07',
+    title: {
+      es: 'Toque Final de Miel Dorada',
+      en: 'Golden Honey Finishing Touch',
+    },
+    subtitle: {
+      es: 'Contraste dulce y salado que eleva cada bocado de queso y charcutería',
+      en: 'Sweet and savory contrast elevating every cheese and charcuterie bite',
+    },
+    category: 'boards',
+    imageSrc: './images/real/atelier-honey-drizzle.jpg',
+  },
+  {
+    id: 'gal-08',
     title: {
       es: 'Desayuno y Brunch Personalizado',
       en: 'Personalized Celebration Brunch Box',
@@ -686,37 +530,9 @@ export const INITIAL_GALLERY: GalleryItem[] = [
     },
     category: 'boxes',
     imageSrc: './images/real/07-brunch-box.jpg',
-    featured: true,
   },
   {
-    id: 'gal-04',
-    title: {
-      es: 'Mesa Grazing para Eventos',
-      en: 'Signature Event Grazing Table',
-    },
-    subtitle: {
-      es: 'Montaje escultural completo para bodas, recepciones y eventos privados',
-      en: 'Full sculptural grazing display for weddings & private celebrations',
-    },
-    category: 'events',
-    imageSrc: './images/real/08-grazing-table-event.jpg',
-    featured: true,
-  },
-  {
-    id: 'gal-05',
-    title: {
-      es: 'Tabla Mediana Circular 16"',
-      en: 'Medium 16" Circular Board',
-    },
-    subtitle: {
-      es: '8–10 personas · Selección equilibrada de quesos, nueces, chocolate y frutas',
-      en: 'Serves 8–10 · Balanced selection of cheeses, nuts, chocolate & fruit',
-    },
-    category: 'boards',
-    imageSrc: './images/real/02-medium-board.jpg',
-  },
-  {
-    id: 'gal-06',
+    id: 'gal-09',
     title: {
       es: 'Vasos Individuales de Charcutería',
       en: 'Individual Charcuterie Cups',
@@ -729,20 +545,7 @@ export const INITIAL_GALLERY: GalleryItem[] = [
     imageSrc: './images/real/05-charcuterie-cups.jpg',
   },
   {
-    id: 'gal-07',
-    title: {
-      es: 'Tabla Pequeña 12"',
-      en: 'Small 12" Charcuterie Board',
-    },
-    subtitle: {
-      es: '4–6 personas · Rosa central esculpida a mano y quesos selectos',
-      en: 'Serves 4–6 · Hand-sculpted centerpiece rose & artisan cheeses',
-    },
-    category: 'boards',
-    imageSrc: './images/real/01-small-board.jpg',
-  },
-  {
-    id: 'gal-08',
+    id: 'gal-10',
     title: {
       es: 'Ely’s Snack Box (2 Personas)',
       en: 'Ely’s Snack Box (For Two)',
@@ -755,43 +558,17 @@ export const INITIAL_GALLERY: GalleryItem[] = [
     imageSrc: './images/real/06-snack-box.jpg',
   },
   {
-    id: 'gal-09',
-    title: {
-      es: 'Banquete Nupcial y Celebraciones',
-      en: 'Wedding & Gala Grazing Display',
-    },
-    subtitle: {
-      es: 'Arquitectura gastronómica a varios niveles con flores naturales y velas',
-      en: 'Multi-tier culinary architecture styled with florals and candlelight',
-    },
-    category: 'events',
-    imageSrc: './images/mesa_evento_grazing.jpg',
-  },
-  {
-    id: 'gal-10',
-    title: {
-      es: 'Caja de Regalo Boutique Ely’s',
-      en: 'Ely’s Boutique Gift Box Unboxing',
-    },
-    subtitle: {
-      es: 'Presentación de lujo con sello dorado para atenciones ejecutivas y regalos',
-      en: 'Luxury presentation with gold seal for executive gifting',
-    },
-    category: 'boxes',
-    imageSrc: './images/1_caja_gourmet_unboxing.jpg',
-  },
-  {
     id: 'gal-11',
     title: {
-      es: 'Cups Gourmet & Bolsa Boutique',
-      en: 'Gourmet Cups & Boutique Bag',
+      es: 'Mesa Grazing para Eventos',
+      en: 'Signature Event Grazing Table',
     },
     subtitle: {
-      es: 'Detalles individuales personalizados para invitados y eventos',
-      en: 'Custom individual favors for guests and corporate gatherings',
+      es: 'Montaje escultural completo para bodas, recepciones y eventos privados',
+      en: 'Full sculptural grazing display for weddings & private celebrations',
     },
-    category: 'cups',
-    imageSrc: './images/2_bolsa_boutique_y_grazing_cups.jpg',
+    category: 'events',
+    imageSrc: './images/real/08-grazing-table-event.jpg',
   },
   {
     id: 'gal-12',

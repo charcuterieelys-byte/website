@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useState } from 'react';
 import { Language, Product } from '../types/catalog';
 import {
   formatHalfUsdPrice,
@@ -6,14 +6,13 @@ import {
   startStripeCheckout,
   StripePaymentMode,
 } from '../utils/cmsStore';
-import { TurntableVideo } from './TurntableVideo';
 
 interface ProductStageItemProps {
   product: Product;
   index: number;
   activeIndex: number;
   lang: Language;
-  rotationProgressRef: React.MutableRefObject<number[]>;
+  rotationProgressRef?: React.MutableRefObject<number[]>;
   onOrderProduct: (product: Product) => void;
 }
 
@@ -22,18 +21,11 @@ export const ProductStageItem: React.FC<ProductStageItemProps> = ({
   index,
   activeIndex,
   lang,
-  rotationProgressRef,
   onOrderProduct,
 }) => {
   const [checkingOutMode, setCheckingOutMode] =
     useState<StripePaymentMode | null>(null);
   const isActive = index === activeIndex;
-  const isAdjacent = Math.abs(index - activeIndex) <= 1;
-
-  const getTargetProgress = useCallback(
-    () => rotationProgressRef.current[index] ?? 0,
-    [index, rotationProgressRef]
-  );
 
   const handleStripeCheckout = async (
     mode: StripePaymentMode,
@@ -83,22 +75,19 @@ export const ProductStageItem: React.FC<ProductStageItemProps> = ({
             }}
           />
 
-          {/* 3D Floating Video Element — NO container box, NO rectangular border */}
+          {/* Clean Editorial Studio Photograph (Real Board Photo, Not 3D) */}
           <div
-            className={`product-visual-${index} relative w-full max-w-[440px] sm:max-w-[660px] lg:max-w-[800px] aspect-[16/10] flex items-center justify-center will-change-transform`}
+            className={`product-visual-${index} relative w-full max-w-[330px] sm:max-w-[460px] lg:max-w-[540px] flex items-center justify-center will-change-transform`}
           >
-            <div
-              className="w-full h-full flex items-center justify-center"
-              style={{ transform: `scale(${product.visualScale})` }}
-            >
-              <TurntableVideo
-                videoSrc={product.videoSrc}
-                videoFallbackMp4={product.videoFallbackMp4}
-                posterSrc={product.posterSrc}
-                alt={product.name[lang]}
-                isActiveOrAdjacent={isActive || isAdjacent}
-                getTargetProgress={getTargetProgress}
-              />
+            <div className="w-full bg-[#FAF6EC] p-2.5 sm:p-3.5 rounded-[5px] border border-[#841F17]/20 shadow-[0_24px_56px_rgba(84,24,16,0.16)]">
+              <div className="relative w-full aspect-square overflow-hidden rounded-[3px] bg-[#E7D095]/40">
+                <img
+                  src={product.realPhotoSrc || product.posterSrc}
+                  alt={product.name[lang]}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out"
+                />
+              </div>
             </div>
           </div>
 

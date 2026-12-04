@@ -2,24 +2,26 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Language } from '../types/catalog';
-import { BRAND_CONFIG, EXPERIENCE_STORY, PRODUCTS } from '../data/catalog';
+import { BRAND_CONFIG, EXPERIENCE_STORY } from '../data/catalog';
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface TheElysExperienceProps {
   lang: Language;
+  onOpenOrderModal?: () => void;
 }
 
 /**
- * SECTION 8 — THE ELYS EXPERIENCE
- * A short, human, warm, and sophisticated brand story integrated seamlessly
- * into the Warm Ivory & Cream-Gold studio environment.
+ * FINAL EDITORIAL SECTION — THE ELYS EXPERIENCE & FOUNDER PORTRAIT
+ * Features Elianne Lafuente's real portrait at the end of the page alongside
+ * her atelier story and direct ordering / WhatsApp concierge CTAs.
  */
-export const TheElysExperience: React.FC<TheElysExperienceProps> = ({ lang }) => {
+export const TheElysExperience: React.FC<TheElysExperienceProps> = ({
+  lang,
+  onOpenOrderModal,
+}) => {
   const sectionRef = useRef<HTMLElement>(null);
   const story = EXPERIENCE_STORY[lang];
-  // Use 04 Double Basket transparent poster as a floating sculptural centerpiece
-  const showcaseProduct = PRODUCTS[3];
 
   useEffect(() => {
     if (!sectionRef.current) return;
@@ -57,22 +59,26 @@ export const TheElysExperience: React.FC<TheElysExperienceProps> = ({ lang }) =>
     >
       <div className="max-w-[1440px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Floating Transparent Sculpture Illuminated by Warm Candlelight */}
+          {/* Left Founder Editorial Portrait Illuminated by Warm Candlelight */}
           <div className="lg:col-span-6 experience-reveal relative flex flex-col items-center justify-center">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute w-[82%] h-[82%] rounded-full blur-[90px] opacity-85"
+              className="pointer-events-none absolute w-[82%] h-[82%] rounded-full blur-[90px] opacity-80"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(238, 218, 166, 0.36) 0%, rgba(231, 208, 149, 0.14) 52%, transparent 76%)',
+                  'radial-gradient(circle, rgba(238, 218, 166, 0.34) 0%, rgba(231, 208, 149, 0.14) 52%, transparent 76%)',
               }}
             />
-            <img
-              src={showcaseProduct.posterSrc}
-              alt={showcaseProduct.name[lang]}
-              loading="lazy"
-              className="w-full max-w-[660px] h-auto object-contain floating-product-shadow scale-105"
-            />
+            <div className="relative w-full max-w-[460px] rounded-[5px] bg-[#FAF6EC]/95 p-3 sm:p-4 border border-[#E7D095]/40 shadow-[0_28px_64px_rgba(20,4,2,0.45)]">
+              <div className="relative w-full aspect-[3/4] overflow-hidden rounded-[3px] bg-[#360A06]">
+                <img
+                  src="./images/real/ely-final-portrait.jpg"
+                  alt={BRAND_CONFIG.founderName}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+            </div>
           </div>
 
           {/* Right Editorial Brand Narrative in Warm Marfil & Champagne Gold */}
@@ -155,6 +161,27 @@ export const TheElysExperience: React.FC<TheElysExperienceProps> = ({ lang }) =>
                   </p>
                 </div>
               ))}
+            </div>
+
+            {/* Direct Order & WhatsApp Concierge CTAs at Page Finale */}
+            <div id="contact" className="experience-reveal pt-4 flex flex-col sm:flex-row items-center gap-4">
+              {onOpenOrderModal && (
+                <button
+                  type="button"
+                  onClick={onOpenOrderModal}
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-[3px] bg-[#E7D095] hover:bg-[#FAF5E8] text-[#4A100B] text-xs font-semibold tracking-[0.22em] uppercase transition-all duration-300 shadow-sm"
+                >
+                  {lang === 'en' ? 'RESERVE YOUR TABLE' : 'RESERVAR TU TABLA'}
+                </button>
+              )}
+              <a
+                href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-[3px] border border-[#E7D095]/55 hover:border-[#E7D095] text-[#FAF5E8] hover:bg-[#E7D095]/15 text-xs font-semibold tracking-[0.22em] uppercase transition-all duration-300"
+              >
+                {lang === 'en' ? 'DIRECT WHATSAPP CONCIERGE' : 'WHATSAPP DIRECTO'}
+              </a>
             </div>
           </div>
         </div>

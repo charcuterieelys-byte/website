@@ -1,8 +1,8 @@
 import { CmsState, Product, GalleryItem, BrandConfigData, Language } from '../types/catalog';
 import { PRODUCTS, INITIAL_GALLERY, BRAND_CONFIG } from '../data/catalog';
 
-const CMS_SCHEMA_VERSION = 2;
-const STORAGE_KEY = 'elys_cms_state_v2';
+const CMS_SCHEMA_VERSION = 3;
+const STORAGE_KEY = 'elys_cms_state_v3';
 const ADMIN_PASS_KEY = 'elys_admin_pass_v1';
 
 const REPO_OWNER = 'charcuterieelys-byte';

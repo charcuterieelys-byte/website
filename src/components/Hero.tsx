@@ -1,10 +1,9 @@
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Language } from '../types/catalog';
 import { HERO_CONTENT, PRODUCTS } from '../data/catalog';
 import { AnimatedVerticalLogo } from './AnimatedVerticalLogo';
-import { TurntableVideo } from './TurntableVideo';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,13 +22,10 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenOrderModal }) => {
   const productWrapRef = useRef<HTMLDivElement>(null);
   const shadowRef = useRef<HTMLDivElement>(null);
   const textWrapRef = useRef<HTMLDivElement>(null);
-  const targetProgressRef = useRef<number>(0);
 
   const content = HERO_CONTENT[lang];
-  // Featured hero floating sculpture: 03 Rectangular Charcuterie Board
-  const featuredProduct = PRODUCTS[2];
-
-  const getHeroProgress = useCallback(() => targetProgressRef.current, []);
+  // Featured hero real studio photograph: 03 Large Charcuterie Board
+  const featuredProduct = PRODUCTS[2] || PRODUCTS[0];
 
   useEffect(() => {
     if (!heroRef.current) return;
@@ -169,14 +165,9 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenOrderModal }) => {
         scrollTrigger: {
           trigger: heroRef.current,
           start: 'top top',
-          end: '+=160%',
+          end: '+=135%',
           pin: true,
           scrub: 0.5,
-          onUpdate: (self) => {
-            // Scrub 3D board rotation once Act II begins (from 22% to 100% of Hero scroll)
-            const rotP = Math.max(0, Math.min(1, (self.progress - 0.22) / 0.78));
-            targetProgressRef.current = rotP;
-          },
         },
       });
 
@@ -365,20 +356,20 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenOrderModal }) => {
               }}
             />
 
-            {/* Floating 3D Product Video — Scrubbed by Scroll */}
+            {/* Framed Real Studio Photograph of Signature Board (Not 3D) */}
             <div
               ref={productWrapRef}
-              className="relative w-full max-w-[780px] aspect-[16/10] flex items-center justify-center will-change-transform"
+              className="relative w-full max-w-[360px] sm:max-w-[480px] lg:max-w-[540px] flex items-center justify-center will-change-transform"
             >
-              <TurntableVideo
-                videoSrc={featuredProduct.videoSrc}
-                videoFallbackMp4={featuredProduct.videoFallbackMp4}
-                posterSrc={featuredProduct.posterSrc}
-                alt={featuredProduct.name[lang]}
-                isActiveOrAdjacent={true}
-                getTargetProgress={getHeroProgress}
-                className="w-full h-full object-contain pointer-events-none select-none floating-product-shadow scale-[1.08] sm:scale-[1.14]"
-              />
+              <div className="w-full bg-[#FAF6EC] p-2.5 sm:p-3.5 rounded-[5px] border border-[#841F17]/20 shadow-[0_24px_56px_rgba(84,24,16,0.18)]">
+                <div className="relative w-full aspect-square overflow-hidden rounded-[3px] bg-[#E7D095]/40">
+                  <img
+                    src={featuredProduct.realPhotoSrc || featuredProduct.posterSrc}
+                    alt={featuredProduct.name[lang]}
+                    className="w-full h-full object-cover select-none"
+                  />
+                </div>
+              </div>
             </div>
 
             {/* Grounded 3D Studio Floor Shadow */}
