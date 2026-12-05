@@ -222,7 +222,7 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenOrderModal }) => {
     <section
       id="top"
       ref={heroRef}
-      className="relative z-10 min-h-[100dvh] w-full flex flex-col justify-between pt-20 pb-8 sm:pt-24 sm:pb-10 overflow-hidden"
+      className="relative z-10 min-h-[100dvh] w-full flex flex-col justify-between pt-28 pb-8 sm:pt-32 sm:pb-10 overflow-hidden"
     >
       {/* =====================================================================
           ACT I — GRAND BRAND OVERTURE (ANIMATED ROSE LOGO BLOOM)

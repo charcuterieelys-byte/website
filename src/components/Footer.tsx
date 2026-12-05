@@ -79,6 +79,14 @@ export const Footer: React.FC<FooterProps> = ({
             <ul className="space-y-3 text-xs font-semibold tracking-[0.18em] uppercase text-[#5A120D]/85">
               <li>
                 <a
+                  href="#ofertas-navidad"
+                  className="text-[#841F17] font-bold hover:text-[#5A120D] transition-colors"
+                >
+                  {lang === 'en' ? 'Christmas Offers' : 'Ofertas de Navidad'}
+                </a>
+              </li>
+              <li>
+                <a
                   href="#top"
                   className="hover:text-[#841F17] transition-colors"
                 >

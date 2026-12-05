@@ -5,6 +5,7 @@ import { BRAND_CONFIG } from './data/catalog';
 import { StudioEnvironment } from './components/StudioEnvironment';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { ChristmasOffersSection } from './components/ChristmasOffersSection';
 import { ImmersiveCollection } from './components/ImmersiveCollection';
 import { PairingGuideSection } from './components/PairingGuideSection';
 import { GallerySection } from './components/GallerySection';
@@ -13,7 +14,6 @@ import { TheElysExperience } from './components/TheElysExperience';
 import { Footer } from './components/Footer';
 import { OrderInquiryModal } from './components/OrderInquiryModal';
 import { AdminPanelModal } from './components/AdminPanelModal';
-import { ThanksgivingPromoBanner } from './components/ThanksgivingPromoBanner';
 import {
   fetchCloudCmsState,
   loadLocalCmsState,
@@ -116,6 +116,12 @@ export function App() {
         {/* 1. HERO EXPERIENCE */}
         <Hero lang={lang} onOpenOrderModal={() => handleOpenOrder()} />
 
+        {/* 1B. SEASONAL CHRISTMAS OFFERS (TOP SHOWCASE — NO AUTO POPUP) */}
+        <ChristmasOffersSection
+          lang={lang}
+          onSelectOffer={(offerId) => handleOpenOrder(offerId)}
+        />
+
         {/* 2. IMMERSIVE PINNED 3D PRODUCT COLLECTION */}
         <ImmersiveCollection
           lang={lang}
@@ -158,12 +164,6 @@ export function App() {
         brandConfig={cmsState.brandConfig}
         onOpenOrderModal={(selection) => handleOpenOrder(selection)}
         onOpenAdmin={() => setAdminOpen(true)}
-      />
-
-      {/* SEASONAL THANKSGIVING ENTRY BANNER & FLOATING PROMO PILL */}
-      <ThanksgivingPromoBanner
-        lang={lang}
-        onSelectPromoOrder={(selection) => handleOpenOrder(selection)}
       />
 
       {/* ORDER / CONCIERGE DRAWER */}

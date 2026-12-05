@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Language, Product } from '../types/catalog';
+import { getChristmasOfferForProductId } from '../data/christmasOffers';
 import {
   formatHalfUsdPrice,
   isSafeHttpsUrl,
@@ -42,6 +43,7 @@ export const ProductStageItem: React.FC<ProductStageItemProps> = ({
   };
 
   const isRightAlignedInfo = product.layoutAlign === 'right';
+  const christmasOffer = getChristmasOfferForProductId(product.id);
   const halfPrice = formatHalfUsdPrice(product.price[lang]);
   const hasDirectCheckout =
     isSafeHttpsUrl(product.stripePaymentLink) &&
@@ -187,6 +189,29 @@ export const ProductStageItem: React.FC<ProductStageItemProps> = ({
                   </li>
                 ))}
               </ul>
+            )}
+
+            {/* Discreet Seasonal Holiday Offer Cross-Link */}
+            {christmasOffer && (
+              <a
+                href="#ofertas-navidad"
+                tabIndex={isActive ? 0 : -1}
+                className="flex items-center justify-between gap-2 pt-2 border-t border-[#841F17]/15 text-[11px] text-[#841F17] hover:text-[#4A100B] transition-colors group"
+              >
+                <span className="font-semibold tracking-[0.06em]">
+                  ✦{' '}
+                  {christmasOffer.group === 'nochebuena'
+                    ? lang === 'en'
+                      ? `Dec 24 Special (15% OFF): ${christmasOffer.price[lang]}`
+                      : `Noche Buena (24 Dic · 15% OFF): ${christmasOffer.price[lang]}`
+                    : lang === 'en'
+                    ? `December Christmas Offer: ${christmasOffer.price[lang]}`
+                    : `Oferta de Navidad (todo Dic): ${christmasOffer.price[lang]}`}
+                </span>
+                <span className="text-[10px] font-bold tracking-[0.14em] uppercase underline underline-offset-2 shrink-0">
+                  {lang === 'en' ? 'See offer →' : 'Ver oferta →'}
+                </span>
+              </a>
             )}
           </div>
 

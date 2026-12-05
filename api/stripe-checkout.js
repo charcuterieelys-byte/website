@@ -2,9 +2,57 @@ const REPO_OWNER = 'charcuterieelys-byte';
 const REPO_NAME = 'website';
 const CMS_BRANCH = 'cms-data';
 const CMS_FILE_PATH = 'cms-state.json';
-const MIN_CMS_VERSION = 3;
+const MIN_CMS_VERSION = 4;
 
 const DEFAULT_STRIPE_QUOTE_LINK = 'https://buy.stripe.com/7sY4gsfiD5ydbfgcK648005';
+
+const SEASONAL_PROMO_PRODUCTS = [
+  {
+    id: 'promo-navidad-16',
+    slug: 'navidad-medium-16',
+    name: {
+      es: 'Oferta Noche Buena (24 Dic) — Tabla Medium 16" (15% OFF)',
+      en: 'Christmas Eve Offer (Dec 24) — Medium 16" Board (15% OFF)',
+    },
+    servings: {
+      es: '8–10 PERSONAS · PEDIDO 24 DE DICIEMBRE',
+      en: 'SERVES 8–10 · DEC 24 ORDER ONLY',
+    },
+    price: { es: '$119', en: '$119' },
+    stripePaymentLink: DEFAULT_STRIPE_QUOTE_LINK,
+    isCustomQuote: false,
+  },
+  {
+    id: 'promo-navidad-18',
+    slug: 'navidad-large-18',
+    name: {
+      es: 'Oferta Noche Buena (24 Dic) — Tabla Large 18" (15% OFF)',
+      en: 'Christmas Eve Offer (Dec 24) — Large 18" Board (15% OFF)',
+    },
+    servings: {
+      es: '12–15 PERSONAS · PEDIDO 24 DE DICIEMBRE',
+      en: 'SERVES 12–15 · DEC 24 ORDER ONLY',
+    },
+    price: { es: '$144', en: '$144' },
+    stripePaymentLink: DEFAULT_STRIPE_QUOTE_LINK,
+    isCustomQuote: false,
+  },
+  {
+    id: 'promo-navidad-4ft',
+    slug: 'navidad-tabla-4ft',
+    name: {
+      es: 'Oferta Especial de Navidad — Tabla de 4 Pies (Todo Diciembre)',
+      en: 'Christmas Special — 4 ft Grazing Board (All December)',
+    },
+    servings: {
+      es: 'EVENTOS Y REUNIONES · VÁLIDA TODO DICIEMBRE',
+      en: 'EVENTS & GATHERINGS · VALID ALL DECEMBER',
+    },
+    price: { es: '$340', en: '$340' },
+    stripePaymentLink: DEFAULT_STRIPE_QUOTE_LINK,
+    isCustomQuote: false,
+  },
+];
 
 const ALLOWED_ORIGINS = new Set([
   'https://www.elyscharcuterie.com',
@@ -53,8 +101,8 @@ const DEFAULT_PRODUCTS = [
     id: '04',
     slug: 'double-basket-presentation',
     name: {
-      es: 'Tabla de Charcutería 4"',
-      en: 'Signature 4" Grazing Table Board',
+      es: 'Tabla de 4 Pies',
+      en: 'Signature 4 ft Grazing Table Board',
     },
     servings: { es: 'EVENTOS Y REUNIONES', en: 'EVENTS & GATHERINGS' },
     price: { es: '$375', en: '$375' },
@@ -184,12 +232,20 @@ export default async function handler(req, res) {
       customerEmail,
     } = body;
 
-    const products = await loadAuthoritativeProducts();
-    const product = products.find(
+    const promoProduct = SEASONAL_PROMO_PRODUCTS.find(
       (p) =>
         (productSlug && p.slug === productSlug) ||
         (productId && String(p.id) === String(productId))
     );
+
+    const products = promoProduct ? [] : await loadAuthoritativeProducts();
+    const product =
+      promoProduct ||
+      products.find(
+        (p) =>
+          (productSlug && p.slug === productSlug) ||
+          (productId && String(p.id) === String(productId))
+      );
 
     if (!product) {
       return res.status(404).json({ error: 'Producto no encontrado' });

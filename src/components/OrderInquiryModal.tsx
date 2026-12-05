@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import { BrandConfigData, Language, Product } from '../types/catalog';
 import { BRAND_CONFIG, PRODUCTS } from '../data/catalog';
+import { CHRISTMAS_OFFERS } from '../data/christmasOffers';
 import {
   formatHalfUsdPrice,
   isSafeHttpsUrl,
@@ -43,32 +44,41 @@ export const OrderInquiryModal: React.FC<OrderInquiryModalProps> = ({
     setEmailSent(false);
     if (!initialSelection) {
       setSelectedProductId(products[0]?.id || '01');
+      setDate('');
       setNotes('');
       return;
     }
     const lowerSel = initialSelection.toLowerCase();
-    const isThanksgivingPromo = lowerSel.includes('thanksgiving');
+    const matchedChristmasOffer = CHRISTMAS_OFFERS.find(
+      (offer) =>
+        offer.id === initialSelection ||
+        offer.slug === initialSelection ||
+        lowerSel.includes(offer.slug)
+    );
+    if (matchedChristmasOffer) {
+      setSelectedProductId(matchedChristmasOffer.id);
+      setDate(matchedChristmasOffer.defaultDate || '');
+      setNotes(matchedChristmasOffer.detailNote[lang]);
+      return;
+    }
+
     const matched = products.find(
       (p) =>
         p.id === initialSelection ||
         initialSelection.startsWith(`${p.id} `) ||
         lowerSel.includes(p.name.en.toLowerCase()) ||
-        lowerSel.includes(p.name.es.toLowerCase()) ||
-        (isThanksgivingPromo &&
-          lowerSel.includes('16') &&
-          p.dimensions.es.includes('16')) ||
-        (isThanksgivingPromo &&
-          lowerSel.includes('18') &&
-          p.dimensions.es.includes('18'))
+        lowerSel.includes(p.name.es.toLowerCase())
     );
     if (matched) {
       setSelectedProductId(matched.id);
-      setNotes(isThanksgivingPromo ? initialSelection : '');
+      setDate('');
+      setNotes('');
     } else {
       setSelectedProductId('custom');
+      setDate('');
       setNotes(initialSelection);
     }
-  }, [initialSelection, isOpen, products]);
+  }, [initialSelection, isOpen, products, lang]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -81,38 +91,50 @@ export const OrderInquiryModal: React.FC<OrderInquiryModalProps> = ({
 
   if (!isOpen) return null;
 
+  const activeChristmasOffer = CHRISTMAS_OFFERS.find(
+    (o) => o.id === selectedProductId
+  );
   const activeProduct = products.find((p) => p.id === selectedProductId);
-  const selectionLabel = activeProduct
+  const activeCheckoutTarget = activeChristmasOffer || activeProduct;
+
+  const selectionLabel = activeChristmasOffer
+    ? `${activeChristmasOffer.name[lang]} (${activeChristmasOffer.price[lang]} · Regular ${activeChristmasOffer.regularPrice})`
+    : activeProduct
     ? `${activeProduct.id} — ${activeProduct.name[lang]} (${activeProduct.price[lang]})`
     : lang === 'en'
     ? 'Custom Event / Grazing Table'
     : 'Evento Personalizado / Mesa de Charcutería';
 
   const rawStripeUrl =
-    activeProduct?.stripePaymentLink || brandConfig.stripeCustomQuoteLink;
+    activeCheckoutTarget?.stripePaymentLink || brandConfig.stripeCustomQuoteLink;
   const stripeCheckoutUrl = isSafeHttpsUrl(rawStripeUrl)
     ? rawStripeUrl
     : BRAND_CONFIG.stripeCustomQuoteLink;
-  const halfPrice = activeProduct
-    ? formatHalfUsdPrice(activeProduct.price[lang])
+  const activePriceDisplay = activeCheckoutTarget?.price[lang] || '';
+  const halfPrice = activeCheckoutTarget
+    ? formatHalfUsdPrice(activeCheckoutTarget.price[lang])
     : null;
   const hasDirectPrice = Boolean(
-    isSafeHttpsUrl(activeProduct?.stripePaymentLink) &&
-      !activeProduct?.isCustomQuote &&
-      halfPrice
+    activeChristmasOffer
+      ? halfPrice
+      : isSafeHttpsUrl(activeProduct?.stripePaymentLink) &&
+          !activeProduct?.isCustomQuote &&
+          halfPrice
   );
   const detailsList = activeProduct?.details?.[lang];
-  const activeDetailNote = detailsList?.[detailsList.length - 1];
+  const activeDetailNote = activeChristmasOffer
+    ? activeChristmasOffer.detailNote[lang]
+    : detailsList?.[detailsList.length - 1];
 
   const handleDirectStripe = async (
     mode: StripePaymentMode,
     e?: React.MouseEvent<HTMLElement>
   ) => {
     if (e) e.preventDefault();
-    if (!activeProduct || checkingOutMode) return;
+    if (!activeCheckoutTarget || checkingOutMode) return;
     setCheckingOutMode(mode);
     try {
-      await startStripeCheckout(activeProduct, lang, {
+      await startStripeCheckout(activeCheckoutTarget, lang, {
         paymentMode: mode,
         customerEmail: contact.includes('@') ? contact : undefined,
       });
@@ -207,26 +229,65 @@ export const OrderInquiryModal: React.FC<OrderInquiryModalProps> = ({
                 id="order-selection"
                 name="selection"
                 value={selectedProductId}
-                onChange={(e) => setSelectedProductId(e.target.value)}
+                onChange={(e) => {
+                  const nextId = e.target.value;
+                  setSelectedProductId(nextId);
+                  const chosenPromo = CHRISTMAS_OFFERS.find(
+                    (o) => o.id === nextId
+                  );
+                  if (chosenPromo) {
+                    setDate(chosenPromo.defaultDate || '');
+                    setNotes(chosenPromo.detailNote[lang]);
+                  } else if (
+                    CHRISTMAS_OFFERS.some(
+                      (o) =>
+                        o.detailNote.es === notes || o.detailNote.en === notes
+                    )
+                  ) {
+                    setDate('');
+                    setNotes('');
+                  }
+                }}
                 className="w-full bg-[#FAF5E8]/80 border border-[#841F17]/30 focus:border-[#841F17] px-4 py-3.5 text-xs font-medium tracking-[0.12em] uppercase text-[#4A120E] focus:outline-none"
               >
-                {products.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.id} — {p.name[lang]} · {p.price[lang]}
+                <optgroup
+                  label={
+                    lang === 'en'
+                      ? '✦ Christmas Offers'
+                      : '✦ Ofertas de Navidad'
+                  }
+                >
+                  {CHRISTMAS_OFFERS.map((offer) => (
+                    <option key={offer.id} value={offer.id}>
+                      ✦ {offer.name[lang]} · {offer.price[lang]} (Reg.{' '}
+                      {offer.regularPrice})
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup
+                  label={
+                    lang === 'en' ? 'Regular Collection' : 'Colección Regular'
+                  }
+                >
+                  {products.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.id} — {p.name[lang]} · {p.price[lang]}
+                    </option>
+                  ))}
+                  <option value="custom">
+                    {lang === 'en'
+                      ? 'Custom Event / Grazing Table (Custom Quote)'
+                      : 'Evento Personalizado / Mesa de Charcutería (A Cotizar)'}
                   </option>
-                ))}
-                <option value="custom">
-                  {lang === 'en'
-                    ? 'Custom Event / Grazing Table (Custom Quote)'
-                    : 'Evento Personalizado / Mesa de Charcutería (A Cotizar)'}
-                </option>
+                </optgroup>
               </select>
 
-              {activeProduct && (
+              {activeCheckoutTarget && (
                 <div className="mt-2 p-3.5 bg-[#FAF5E8]/60 border border-[#841F17]/20 flex items-center justify-between gap-4">
                   <div className="space-y-0.5">
                     <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#841F17]">
-                      {activeProduct.shortTitle[lang]} · {activeProduct.servings[lang]}
+                      {activeCheckoutTarget.shortTitle[lang]} ·{' '}
+                      {activeCheckoutTarget.servings[lang]}
                     </p>
                     {activeDetailNote && (
                       <p className="text-xs text-[#4A120E]/85">
@@ -234,9 +295,16 @@ export const OrderInquiryModal: React.FC<OrderInquiryModalProps> = ({
                       </p>
                     )}
                   </div>
-                  <span className="font-serif text-lg font-semibold text-[#841F17] shrink-0 num">
-                    {activeProduct.price[lang]}
-                  </span>
+                  <div className="text-right shrink-0">
+                    {activeChristmasOffer && (
+                      <span className="block text-[11px] text-[#5A120D]/60 line-through num">
+                        {activeChristmasOffer.regularPrice}
+                      </span>
+                    )}
+                    <span className="font-serif text-lg font-semibold text-[#841F17] num">
+                      {activePriceDisplay}
+                    </span>
+                  </div>
                 </div>
               )}
             </div>
@@ -354,7 +422,7 @@ export const OrderInquiryModal: React.FC<OrderInquiryModalProps> = ({
             )}
 
             <div className="pt-3 space-y-2.5">
-              {hasDirectPrice && activeProduct && halfPrice ? (
+              {hasDirectPrice && activeCheckoutTarget && halfPrice ? (
                 <>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <a
@@ -369,8 +437,8 @@ export const OrderInquiryModal: React.FC<OrderInquiryModalProps> = ({
                           ? 'OPENING STRIPE...'
                           : 'ABRIENDO STRIPE...'
                         : lang === 'en'
-                        ? `PAY IN FULL · ${activeProduct.price[lang]}`
-                        : `PAGAR COMPLETO · ${activeProduct.price[lang]}`}
+                        ? `PAY IN FULL · ${activePriceDisplay}`
+                        : `PAGAR COMPLETO · ${activePriceDisplay}`}
                     </a>
 
                     <button

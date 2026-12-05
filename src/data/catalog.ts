@@ -241,12 +241,12 @@ export const PRODUCTS: Product[] = [
       es: '04 / LA COLECCIÓN',
     },
     shortTitle: {
-      en: '4" GRAZING BOARD',
-      es: 'TABLA DE 4"',
+      en: '4 FT GRAZING BOARD',
+      es: 'TABLA DE 4 PIES',
     },
     name: {
-      en: 'Signature 4" Grazing Table Board',
-      es: 'Tabla de Charcutería 4"',
+      en: 'Signature 4 ft Grazing Table Board',
+      es: 'Tabla de 4 Pies',
     },
     description: {
       en: 'An impressive 4-foot statement grazing board overflowing with sculpted salami roses, prosciutto, fine cheeses, fresh caprese, seasonal fruits, olives, honey, preserves and artisan crackers.',
@@ -254,7 +254,7 @@ export const PRODUCTS: Product[] = [
     },
     dimensions: {
       en: '4 FT GRAZING BOARD',
-      es: 'TABLA DE 4"',
+      es: 'TABLA DE 4 PIES',
     },
     servings: {
       en: 'EVENTS & GATHERINGS',
@@ -440,8 +440,8 @@ export const INITIAL_GALLERY: GalleryItem[] = [
   {
     id: 'gal-02',
     title: {
-      es: 'Tabla de Charcutería 4" ($375)',
-      en: '4" Signature Grazing Board ($375)',
+      es: 'Tabla de 4 Pies ($375)',
+      en: '4 ft Signature Grazing Board ($375)',
     },
     subtitle: {
       es: 'Montaje completo de 4 pies para celebraciones, eventos y reuniones especiales',
