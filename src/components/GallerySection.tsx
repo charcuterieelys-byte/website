@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 import { GalleryCategory, GalleryItem, Language } from '../types/catalog';
+import { ORDERS_CLOSURE } from '../data/catalog';
 
 interface GallerySectionProps {
   lang: Language;
@@ -212,16 +213,18 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                   </button>
 
                   {/* Quick Order Action Pill in Bottom-Right Corner */}
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onInquireItem(item.title[lang] || item.title.es);
-                    }}
-                    className="absolute bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 z-10 px-2.5 py-1 rounded-[3px] bg-[#FAF6EC]/95 hover:bg-[#841F17] text-[#841F17] hover:text-[#FAF5E8] text-[9px] sm:text-[10px] font-bold tracking-[0.14em] uppercase transition-colors shadow-sm"
-                  >
-                    {lang === 'en' ? 'Order →' : 'Cotizar →'}
-                  </button>
+                  {!ORDERS_CLOSURE.isClosed && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onInquireItem(item.title[lang] || item.title.es);
+                      }}
+                      className="absolute bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 z-10 px-2.5 py-1 rounded-[3px] bg-[#FAF6EC]/95 hover:bg-[#841F17] text-[#841F17] hover:text-[#FAF5E8] text-[9px] sm:text-[10px] font-bold tracking-[0.14em] uppercase transition-colors shadow-sm"
+                    >
+                      {lang === 'en' ? 'Order →' : 'Cotizar →'}
+                    </button>
+                  )}
                 </article>
               );
             })}
@@ -319,21 +322,28 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                   {String(lightboxIndex + 1).padStart(2, '0')} /{' '}
                   {String(filteredItems.length).padStart(2, '0')}
                 </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const title =
-                      currentLightboxItem.title[lang] ||
-                      currentLightboxItem.title.es;
-                    setLightboxIndex(null);
-                    onInquireItem(title);
-                  }}
-                  className="w-full py-3.5 px-5 bg-[#841F17] hover:bg-[#63150F] text-[#FAF5E8] text-xs font-semibold tracking-[0.22em] uppercase transition-colors"
-                >
-                  {lang === 'en'
-                    ? 'ORDER OR QUOTE THIS STYLE'
-                    : 'COTIZAR O PEDIR ESTE ESTILO'}
-                </button>
+                {ORDERS_CLOSURE.isClosed ? (
+                  <div className="w-full py-3 px-4 bg-[#4A100B] text-[#E7D095] text-[10px] font-semibold tracking-[0.18em] uppercase text-center rounded-[2px]">
+                    {ORDERS_CLOSURE.shortBadge[lang]} ·{' '}
+                    {ORDERS_CLOSURE.ribbonCompact[lang]}
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const title =
+                        currentLightboxItem.title[lang] ||
+                        currentLightboxItem.title.es;
+                      setLightboxIndex(null);
+                      onInquireItem(title);
+                    }}
+                    className="w-full py-3.5 px-5 bg-[#841F17] hover:bg-[#63150F] text-[#FAF5E8] text-xs font-semibold tracking-[0.22em] uppercase transition-colors"
+                  >
+                    {lang === 'en'
+                      ? 'ORDER OR QUOTE THIS STYLE'
+                      : 'COTIZAR O PEDIR ESTE ESTILO'}
+                  </button>
+                )}
               </div>
             </div>
           </div>

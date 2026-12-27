@@ -1,3 +1,9 @@
+const ORDERS_CLOSED = true;
+const ORDERS_CLOSED_MESSAGE_ES =
+  'Los pedidos y pagos en línea están cerrados hasta el 31 de diciembre y hasta nuevo aviso.';
+const ORDERS_CLOSED_MESSAGE_EN =
+  'Online orders and payments are closed through December 31 and until further notice.';
+
 const REPO_OWNER = 'charcuterieelys-byte';
 const REPO_NAME = 'website';
 const CMS_BRANCH = 'cms-data';
@@ -220,6 +226,15 @@ export default async function handler(req, res) {
 
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  if (ORDERS_CLOSED) {
+    return res.status(503).json({
+      ok: false,
+      closed: true,
+      error: ORDERS_CLOSED_MESSAGE_ES,
+      errorEn: ORDERS_CLOSED_MESSAGE_EN,
+    });
   }
 
   try {

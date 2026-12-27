@@ -1,5 +1,5 @@
 import { CmsState, Product, GalleryItem, BrandConfigData, Language } from '../types/catalog';
-import { PRODUCTS, INITIAL_GALLERY, BRAND_CONFIG } from '../data/catalog';
+import { PRODUCTS, INITIAL_GALLERY, BRAND_CONFIG, ORDERS_CLOSURE } from '../data/catalog';
 
 const CMS_SCHEMA_VERSION = 4;
 const STORAGE_KEY = 'elys_cms_state_v4';
@@ -264,6 +264,10 @@ export async function startStripeCheckout(
     customerEmail?: string;
   }
 ): Promise<void> {
+  if (ORDERS_CLOSURE.isClosed) {
+    return;
+  }
+
   const paymentMode: StripePaymentMode = options?.paymentMode || 'full';
   const customerEmail = options?.customerEmail;
   const fallbackUrl = isSafeHttpsUrl(product.stripePaymentLink)

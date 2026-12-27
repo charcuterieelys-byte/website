@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Language } from '../types/catalog';
-import { OCCASIONS_DATA } from '../data/catalog';
+import { OCCASIONS_DATA, ORDERS_CLOSURE } from '../data/catalog';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -123,20 +123,22 @@ export const MadeForGathering: React.FC<MadeForGatheringProps> = ({
                       </h3>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onSelectOccasion(item.title[lang]);
-                      }}
-                      className={`shrink-0 text-xs font-semibold tracking-[0.2em] uppercase transition-all duration-300 py-1 px-2 ${
-                        isSelected
-                          ? 'opacity-100 text-[#841F17] underline underline-offset-4'
-                          : 'opacity-70 sm:opacity-0 group-hover:opacity-100 text-[#841F17]/85'
-                      }`}
-                    >
-                      {lang === 'en' ? 'INQUIRE →' : 'CONSULTAR →'}
-                    </button>
+                    {!ORDERS_CLOSURE.isClosed && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onSelectOccasion(item.title[lang]);
+                        }}
+                        className={`shrink-0 text-xs font-semibold tracking-[0.2em] uppercase transition-all duration-300 py-1 px-2 ${
+                          isSelected
+                            ? 'opacity-100 text-[#841F17] underline underline-offset-4'
+                            : 'opacity-70 sm:opacity-0 group-hover:opacity-100 text-[#841F17]/85'
+                        }`}
+                      >
+                        {lang === 'en' ? 'INQUIRE →' : 'CONSULTAR →'}
+                      </button>
+                    )}
                   </div>
 
                   <div
@@ -182,13 +184,19 @@ export const MadeForGathering: React.FC<MadeForGatheringProps> = ({
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => onSelectOccasion(currentItem.title[lang])}
-                  className="px-4 py-2.5 rounded-[3px] bg-[#841F17] hover:bg-[#63150F] text-[#FAF5E8] text-[10px] font-semibold tracking-[0.22em] uppercase transition-colors"
-                >
-                  {lang === 'en' ? 'PLAN THIS EVENT' : 'COTIZAR EVENTO'}
-                </button>
+                {ORDERS_CLOSURE.isClosed ? (
+                  <span className="px-3.5 py-2 rounded-[3px] bg-[#4A100B] text-[#E7D095] text-[10px] font-semibold tracking-[0.18em] uppercase">
+                    {ORDERS_CLOSURE.shortBadge[lang]}
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onSelectOccasion(currentItem.title[lang])}
+                    className="px-4 py-2.5 rounded-[3px] bg-[#841F17] hover:bg-[#63150F] text-[#FAF5E8] text-[10px] font-semibold tracking-[0.22em] uppercase transition-colors"
+                  >
+                    {lang === 'en' ? 'PLAN THIS EVENT' : 'COTIZAR EVENTO'}
+                  </button>
+                )}
               </div>
             </div>
           </div>

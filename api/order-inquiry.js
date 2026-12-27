@@ -1,3 +1,7 @@
+const ORDERS_CLOSED = true;
+const ORDERS_CLOSED_MESSAGE =
+  'Los pedidos están cerrados hasta el 31 de diciembre y hasta nuevo aviso.';
+
 const DESTINATION_EMAIL = 'elyscharcuteria@gmail.com';
 const SENDER_EMAIL = "Ely's Charcuterie <orders@elyscharcuterie.com>";
 const LOGO_URL = 'https://www.elyscharcuterie.com/brand/logo-vertical-rojo.png';
@@ -17,6 +21,14 @@ function escapeHtml(value) {
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  if (ORDERS_CLOSED) {
+    return res.status(503).json({
+      ok: false,
+      closed: true,
+      error: ORDERS_CLOSED_MESSAGE,
+    });
   }
 
   const resendApiKey = process.env.RESEND_API_KEY;

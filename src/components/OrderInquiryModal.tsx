@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { X } from 'lucide-react';
+import { X, CalendarOff, Lock } from 'lucide-react';
 import { BrandConfigData, Language, Product } from '../types/catalog';
-import { BRAND_CONFIG, PRODUCTS } from '../data/catalog';
+import { BRAND_CONFIG, ORDERS_CLOSURE, PRODUCTS } from '../data/catalog';
 import { CHRISTMAS_OFFERS } from '../data/christmasOffers';
 import {
   formatHalfUsdPrice,
@@ -90,6 +90,87 @@ export const OrderInquiryModal: React.FC<OrderInquiryModalProps> = ({
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
+
+  if (ORDERS_CLOSURE.isClosed) {
+    return (
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="order-closed-title"
+        className="fixed inset-0 z-50 flex items-center justify-end bg-[#4A120E]/60 backdrop-blur-md"
+        onClick={onClose}
+      >
+        <div
+          className="relative w-full max-w-lg h-full bg-[#EBD6A0] border-l border-[#841F17]/25 px-7 sm:px-12 py-10 flex flex-col justify-between overflow-y-auto shadow-2xl"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="space-y-8">
+            <div className="flex items-center justify-between border-b border-[#841F17]/20 pb-6">
+              <div>
+                <p className="text-[10px] font-semibold tracking-[0.28em] uppercase text-[#841F17]">
+                  {ORDERS_CLOSURE.ribbonTitle[lang]}
+                </p>
+                <h3
+                  id="order-closed-title"
+                  className="font-serif font-normal text-3xl text-[#841F17] mt-1"
+                >
+                  {ORDERS_CLOSURE.sectionTitle[lang]}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                className="p-2 text-[#841F17]/75 hover:text-[#841F17] transition-colors"
+                aria-label={lang === 'en' ? 'Close' : 'Cerrar'}
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="rounded-[4px] border border-[#841F17]/25 bg-[#FAF5E8] p-6 sm:p-7 space-y-5 shadow-sm">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[2px] bg-[#4A100B] text-[#E7D095] text-[10px] font-bold tracking-[0.2em] uppercase">
+                <CalendarOff className="w-3.5 h-3.5 shrink-0" />
+                <span>
+                  {lang === 'en'
+                    ? 'THROUGH DECEMBER 31 · UNTIL FURTHER NOTICE'
+                    : 'HASTA EL 31 DE DICIEMBRE · HASTA NUEVO AVISO'}
+                </span>
+              </div>
+
+              <p className="text-sm sm:text-base text-[#4A120E]/90 leading-relaxed">
+                {ORDERS_CLOSURE.sectionBody[lang]}
+              </p>
+
+              <div className="flex items-start gap-2.5 p-3.5 rounded-[3px] bg-[#E7D095]/35 border border-[#841F17]/20 text-xs text-[#4A120E]">
+                <Lock className="w-4 h-4 text-[#841F17] shrink-0 mt-0.5" />
+                <p className="leading-relaxed">
+                  {lang === 'en'
+                    ? 'Stripe payments, 50% deposits, and online order submissions are temporarily disabled until we announce our reopening.'
+                    : 'Los pagos con Stripe, reservas del 50% y envíos de pedidos en línea están deshabilitados temporalmente hasta anunciar nuestra reapertura.'}
+                </p>
+              </div>
+
+              <p className="font-serif italic text-sm text-[#63150F] leading-relaxed">
+                {ORDERS_CLOSURE.sectionNote[lang]}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-full py-3.5 bg-[#841F17] hover:bg-[#63150F] text-[#FAF5E8] text-xs font-semibold tracking-[0.22em] uppercase transition-colors shadow-sm"
+            >
+              {lang === 'en' ? 'CONTINUE BROWSING CATALOG' : 'SEGUIR VIENDO EL CATÁLOGO'}
+            </button>
+          </div>
+
+          <p className="pt-8 text-[11px] text-[#5A120D]/70 font-normal leading-relaxed">
+            {brandConfig.businessName} · {brandConfig.city}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   const activeChristmasOffer = CHRISTMAS_OFFERS.find(
     (o) => o.id === selectedProductId

@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { CalendarOff } from 'lucide-react';
 import { Language, Product } from '../types/catalog';
+import { ORDERS_CLOSURE } from '../data/catalog';
 import { getChristmasOfferForProductId } from '../data/christmasOffers';
 import {
   formatHalfUsdPrice,
@@ -192,7 +194,7 @@ export const ProductStageItem: React.FC<ProductStageItemProps> = ({
             )}
 
             {/* Discreet Seasonal Holiday Offer Cross-Link */}
-            {christmasOffer && (
+            {!ORDERS_CLOSURE.isClosed && christmasOffer && (
               <a
                 href="#ofertas-navidad"
                 tabIndex={isActive ? 0 : -1}
@@ -215,9 +217,21 @@ export const ProductStageItem: React.FC<ProductStageItemProps> = ({
             )}
           </div>
 
-          {/* Ordering CTA: Direct Two-Button Stripe Options (100% Full + 50% Deposit) + Concierge */}
+          {/* Ordering CTA: Disabled Closure Notice OR Direct Stripe Options */}
           <div className="pt-1 max-w-md mx-auto lg:mx-0 space-y-2">
-            {hasDirectCheckout ? (
+            {ORDERS_CLOSURE.isClosed ? (
+              <div className="rounded-[3px] border border-[#841F17]/30 bg-[#4A100B]/95 text-[#FAF5E8] px-4 py-3.5 text-center space-y-1 shadow-sm">
+                <p className="inline-flex items-center justify-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#E7D095]">
+                  <CalendarOff className="w-3.5 h-3.5 shrink-0" />
+                  <span>{ORDERS_CLOSURE.shortBadge[lang]}</span>
+                </p>
+                <p className="text-xs text-[#FAF5E8]/90 leading-snug">
+                  {lang === 'en'
+                    ? 'Closed through December 31 & until further notice. Online payments are currently paused.'
+                    : 'Cerrados hasta el 31 de diciembre y hasta nuevo aviso. Pagos en línea pausados.'}
+                </p>
+              </div>
+            ) : hasDirectCheckout ? (
               <>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <a

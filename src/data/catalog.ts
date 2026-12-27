@@ -10,6 +10,42 @@ import { Product, OccasionItem, Language, GalleryItem, BrandConfigData } from '.
  * once final pricing and serving specifications are confirmed.
  */
 
+export const ORDERS_CLOSURE = {
+  isClosed: true,
+  closedThrough: {
+    es: '31 de diciembre',
+    en: 'December 31',
+  },
+  shortBadge: {
+    es: 'PEDIDOS CERRADOS',
+    en: 'ORDERS CLOSED',
+  },
+  ribbonTitle: {
+    es: 'PEDIDOS CERRADOS TEMPORALMENTE',
+    en: 'ORDERS TEMPORARILY CLOSED',
+  },
+  ribbonDetail: {
+    es: 'Cerrados hasta el 31 de diciembre y hasta nuevo aviso · Pagos en línea pausados',
+    en: 'Closed through December 31 & until further notice · Online payments paused',
+  },
+  ribbonCompact: {
+    es: 'Hasta el 31 Dic · Hasta nuevo aviso',
+    en: 'Through Dec 31 · Until further notice',
+  },
+  sectionTitle: {
+    es: 'Pedidos cerrados hasta el 31 de diciembre',
+    en: 'Orders closed through December 31',
+  },
+  sectionBody: {
+    es: 'Gracias de corazón por acompañarnos esta temporada. En este momento nuestra agenda de pedidos y pagos en línea se encuentra cerrada hasta el 31 de diciembre y hasta nuevo aviso.',
+    en: 'Thank you sincerely for celebrating with us this season. Our order calendar and online payments are currently closed through December 31 and until further notice.',
+  },
+  sectionNote: {
+    es: 'Puedes seguir explorando nuestra colección y guía de maridajes. Avisaremos por aquí y en nuestras redes en cuanto reabramos pedidos.',
+    en: 'You are welcome to keep exploring our collection and pairing guide. We will announce right here and on social media as soon as orders reopen.',
+  },
+} as const;
+
 export const BRAND_CONFIG: BrandConfigData = {
   businessName: "Ely’s Charcuterie",
   founderName: 'Elianne Lafuente',

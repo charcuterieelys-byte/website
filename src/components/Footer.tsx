@@ -1,7 +1,7 @@
 import React from 'react';
 import { Lock } from 'lucide-react';
 import { BrandConfigData, Language, Product } from '../types/catalog';
-import { BRAND_CONFIG, PRODUCTS } from '../data/catalog';
+import { BRAND_CONFIG, ORDERS_CLOSURE, PRODUCTS } from '../data/catalog';
 
 interface FooterProps {
   lang: Language;
@@ -77,14 +77,16 @@ export const Footer: React.FC<FooterProps> = ({
               {lang === 'en' ? 'EXPLORE' : 'EXPLORAR'}
             </p>
             <ul className="space-y-3 text-xs font-semibold tracking-[0.18em] uppercase text-[#5A120D]/85">
-              <li>
-                <a
-                  href="#ofertas-navidad"
-                  className="text-[#841F17] font-bold hover:text-[#5A120D] transition-colors"
-                >
-                  {lang === 'en' ? 'Christmas Offers' : 'Ofertas de Navidad'}
-                </a>
-              </li>
+              {!ORDERS_CLOSURE.isClosed && (
+                <li>
+                  <a
+                    href="#ofertas-navidad"
+                    className="text-[#841F17] font-bold hover:text-[#5A120D] transition-colors"
+                  >
+                    {lang === 'en' ? 'Christmas Offers' : 'Ofertas de Navidad'}
+                  </a>
+                </li>
+              )}
               <li>
                 <a
                   href="#top"
@@ -150,30 +152,41 @@ export const Footer: React.FC<FooterProps> = ({
               {lang === 'en' ? 'ORDERING & CONTACT' : 'PEDIDOS Y CONTACTO'}
             </p>
             <p className="text-sm text-[#4A120E]/90 font-normal leading-relaxed">
-              {lang === 'en'
+              {ORDERS_CLOSURE.isClosed
+                ? ORDERS_CLOSURE.sectionBody[lang]
+                : lang === 'en'
                 ? 'All creations are prepared fresh to order for pick-up in Louisville, KY. Delivery is available upon private request.'
                 : 'Todas las creaciones se preparan frescas bajo pedido para recoger (pick-up) en Louisville, KY. Servicio de delivery disponible solicitándolo por privado.'}
             </p>
 
             <div className="pt-2">
-              <button
-                type="button"
-                onClick={() => onOpenOrderModal()}
-                className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-[3px] bg-[#841F17] hover:bg-[#63150F] text-[#FAF5E8] text-xs font-semibold tracking-[0.22em] uppercase transition-colors shadow-sm"
-              >
-                {lang === 'en' ? 'REQUEST AN ORDER' : 'SOLICITAR PEDIDO'}
-              </button>
+              {ORDERS_CLOSURE.isClosed ? (
+                <div className="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 rounded-[3px] bg-[#4A100B] text-[#E7D095] text-[11px] font-semibold tracking-[0.18em] uppercase shadow-sm">
+                  {ORDERS_CLOSURE.shortBadge[lang]} ·{' '}
+                  {ORDERS_CLOSURE.closedThrough[lang]}
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onOpenOrderModal()}
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-[3px] bg-[#841F17] hover:bg-[#63150F] text-[#FAF5E8] text-xs font-semibold tracking-[0.22em] uppercase transition-colors shadow-sm"
+                >
+                  {lang === 'en' ? 'REQUEST AN ORDER' : 'SOLICITAR PEDIDO'}
+                </button>
+              )}
             </div>
 
             <div className="pt-2 flex flex-wrap items-center gap-6 text-xs font-semibold tracking-[0.2em] uppercase">
-              <a
-                href={`https://wa.me/${brandConfig.whatsappNumber}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#5A120D]/85 hover:text-[#841F17] transition-colors"
-              >
-                WHATSAPP
-              </a>
+              {!ORDERS_CLOSURE.isClosed && (
+                <a
+                  href={`https://wa.me/${brandConfig.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#5A120D]/85 hover:text-[#841F17] transition-colors"
+                >
+                  WHATSAPP
+                </a>
+              )}
               <a
                 href={brandConfig.instagramUrl}
                 target="_blank"

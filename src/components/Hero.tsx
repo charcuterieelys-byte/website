@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { Language } from '../types/catalog';
-import { BRAND_CONFIG, HERO_CONTENT } from '../data/catalog';
+import { BRAND_CONFIG, HERO_CONTENT, ORDERS_CLOSURE } from '../data/catalog';
 import { AnimatedVerticalLogo } from './AnimatedVerticalLogo';
 
 interface HeroProps {
@@ -306,7 +306,9 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenOrderModal }) => {
                 onClick={onOpenOrderModal}
                 className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-[3px] border border-[#841F17]/55 hover:border-[#841F17] bg-[#FAF5E8]/55 hover:bg-[#841F17] text-[#841F17] hover:text-[#FAF5E8] text-xs font-semibold tracking-[0.22em] uppercase transition-all duration-300"
               >
-                {content.secondaryCta}
+                {ORDERS_CLOSURE.isClosed
+                  ? ORDERS_CLOSURE.shortBadge[lang]
+                  : content.secondaryCta}
               </button>
             </div>
           </div>

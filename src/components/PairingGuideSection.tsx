@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Wine, Sparkles, BookOpen, Check } from 'lucide-react';
 import { Language } from '../types/catalog';
+import { ORDERS_CLOSURE } from '../data/catalog';
 
 interface PairingGuideSectionProps {
   lang: Language;
@@ -605,19 +606,21 @@ export const PairingGuideSection: React.FC<PairingGuideSectionProps> = ({
                     : 'GUÍA COMPLETA Y VINOS'}
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() =>
-                    onInquirePairing(
-                      lang === 'en'
-                        ? 'Signature Charcuterie Board'
-                        : 'Tabla de Charcutería Artesanal'
-                    )
-                  }
-                  className="text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase text-[#E7D095] hover:text-white underline underline-offset-4"
-                >
-                  {lang === 'en' ? 'Order a Board →' : 'Pedir una Tabla →'}
-                </button>
+                {!ORDERS_CLOSURE.isClosed && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onInquirePairing(
+                        lang === 'en'
+                          ? 'Signature Charcuterie Board'
+                          : 'Tabla de Charcutería Artesanal'
+                      )
+                    }
+                    className="text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase text-[#E7D095] hover:text-white underline underline-offset-4"
+                  >
+                    {lang === 'en' ? 'Order a Board →' : 'Pedir una Tabla →'}
+                  </button>
+                )}
               </div>
             </div>
           </div>

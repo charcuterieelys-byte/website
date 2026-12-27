@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { CmsState, Language, Product } from './types/catalog';
-import { BRAND_CONFIG } from './data/catalog';
+import { BRAND_CONFIG, ORDERS_CLOSURE } from './data/catalog';
 import { StudioEnvironment } from './components/StudioEnvironment';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ChristmasOffersSection } from './components/ChristmasOffersSection';
+import { OrdersClosedBanner } from './components/OrdersClosedBanner';
 import { ImmersiveCollection } from './components/ImmersiveCollection';
 import { PairingGuideSection } from './components/PairingGuideSection';
 import { GallerySection } from './components/GallerySection';
@@ -116,11 +117,15 @@ export function App() {
         {/* 1. HERO EXPERIENCE */}
         <Hero lang={lang} onOpenOrderModal={() => handleOpenOrder()} />
 
-        {/* 1B. SEASONAL CHRISTMAS OFFERS (TOP SHOWCASE — NO AUTO POPUP) */}
-        <ChristmasOffersSection
-          lang={lang}
-          onSelectOffer={(offerId) => handleOpenOrder(offerId)}
-        />
+        {/* 1B. ORDERS CLOSED NOTICE OR SEASONAL OFFERS */}
+        {ORDERS_CLOSURE.isClosed ? (
+          <OrdersClosedBanner lang={lang} />
+        ) : (
+          <ChristmasOffersSection
+            lang={lang}
+            onSelectOffer={(offerId) => handleOpenOrder(offerId)}
+          />
+        )}
 
         {/* 2. IMMERSIVE PINNED 3D PRODUCT COLLECTION */}
         <ImmersiveCollection

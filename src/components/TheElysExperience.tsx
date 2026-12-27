@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Language } from '../types/catalog';
-import { BRAND_CONFIG, EXPERIENCE_STORY } from '../data/catalog';
+import { BRAND_CONFIG, EXPERIENCE_STORY, ORDERS_CLOSURE } from '../data/catalog';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -163,25 +163,38 @@ export const TheElysExperience: React.FC<TheElysExperienceProps> = ({
               ))}
             </div>
 
-            {/* Direct Order & WhatsApp Concierge CTAs at Page Finale */}
+            {/* Direct Order & WhatsApp Concierge CTAs (or Orders Closed Notice) at Page Finale */}
             <div id="contact" className="experience-reveal pt-4 flex flex-col sm:flex-row items-center gap-4">
-              {onOpenOrderModal && (
-                <button
-                  type="button"
-                  onClick={onOpenOrderModal}
-                  className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-[3px] bg-[#E7D095] hover:bg-[#FAF5E8] text-[#4A100B] text-xs font-semibold tracking-[0.22em] uppercase transition-all duration-300 shadow-sm"
-                >
-                  {lang === 'en' ? 'RESERVE YOUR TABLE' : 'RESERVAR TU TABLA'}
-                </button>
+              {ORDERS_CLOSURE.isClosed ? (
+                <div className="w-full rounded-[4px] border border-[#E7D095]/35 bg-[#360A06]/70 px-5 py-4 space-y-1.5">
+                  <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#E7D095]">
+                    {ORDERS_CLOSURE.ribbonTitle[lang]}
+                  </p>
+                  <p className="text-sm text-[#FAF5E8]/90 leading-relaxed">
+                    {ORDERS_CLOSURE.sectionBody[lang]}
+                  </p>
+                </div>
+              ) : (
+                <>
+                  {onOpenOrderModal && (
+                    <button
+                      type="button"
+                      onClick={onOpenOrderModal}
+                      className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-[3px] bg-[#E7D095] hover:bg-[#FAF5E8] text-[#4A100B] text-xs font-semibold tracking-[0.22em] uppercase transition-all duration-300 shadow-sm"
+                    >
+                      {lang === 'en' ? 'RESERVE YOUR TABLE' : 'RESERVAR TU TABLA'}
+                    </button>
+                  )}
+                  <a
+                    href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-[3px] border border-[#E7D095]/55 hover:border-[#E7D095] text-[#FAF5E8] hover:bg-[#E7D095]/15 text-xs font-semibold tracking-[0.22em] uppercase transition-all duration-300"
+                  >
+                    {lang === 'en' ? 'DIRECT WHATSAPP CONCIERGE' : 'WHATSAPP DIRECTO'}
+                  </a>
+                </>
               )}
-              <a
-                href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-[3px] border border-[#E7D095]/55 hover:border-[#E7D095] text-[#FAF5E8] hover:bg-[#E7D095]/15 text-xs font-semibold tracking-[0.22em] uppercase transition-all duration-300"
-              >
-                {lang === 'en' ? 'DIRECT WHATSAPP CONCIERGE' : 'WHATSAPP DIRECTO'}
-              </a>
             </div>
           </div>
         </div>
