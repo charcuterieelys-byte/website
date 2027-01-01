@@ -2,7 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { X, CalendarOff, Lock } from 'lucide-react';
 import { BrandConfigData, Language, Product } from '../types/catalog';
 import { BRAND_CONFIG, ORDERS_CLOSURE, PRODUCTS } from '../data/catalog';
-import { CHRISTMAS_OFFERS } from '../data/christmasOffers';
+import {
+  CHRISTMAS_OFFERS,
+  CHRISTMAS_PROMOS_ACTIVE,
+} from '../data/christmasOffers';
 import {
   formatHalfUsdPrice,
   isSafeHttpsUrl,
@@ -49,12 +52,14 @@ export const OrderInquiryModal: React.FC<OrderInquiryModalProps> = ({
       return;
     }
     const lowerSel = initialSelection.toLowerCase();
-    const matchedChristmasOffer = CHRISTMAS_OFFERS.find(
-      (offer) =>
-        offer.id === initialSelection ||
-        offer.slug === initialSelection ||
-        lowerSel.includes(offer.slug)
-    );
+    const matchedChristmasOffer = CHRISTMAS_PROMOS_ACTIVE
+      ? CHRISTMAS_OFFERS.find(
+          (offer) =>
+            offer.id === initialSelection ||
+            offer.slug === initialSelection ||
+            lowerSel.includes(offer.slug)
+        )
+      : undefined;
     if (matchedChristmasOffer) {
       setSelectedProductId(matchedChristmasOffer.id);
       setDate(matchedChristmasOffer.defaultDate || '');
@@ -172,9 +177,9 @@ export const OrderInquiryModal: React.FC<OrderInquiryModalProps> = ({
     );
   }
 
-  const activeChristmasOffer = CHRISTMAS_OFFERS.find(
-    (o) => o.id === selectedProductId
-  );
+  const activeChristmasOffer = CHRISTMAS_PROMOS_ACTIVE
+    ? CHRISTMAS_OFFERS.find((o) => o.id === selectedProductId)
+    : undefined;
   const activeProduct = products.find((p) => p.id === selectedProductId);
   const activeCheckoutTarget = activeChristmasOffer || activeProduct;
 
@@ -313,9 +318,9 @@ export const OrderInquiryModal: React.FC<OrderInquiryModalProps> = ({
                 onChange={(e) => {
                   const nextId = e.target.value;
                   setSelectedProductId(nextId);
-                  const chosenPromo = CHRISTMAS_OFFERS.find(
-                    (o) => o.id === nextId
-                  );
+                  const chosenPromo = CHRISTMAS_PROMOS_ACTIVE
+                    ? CHRISTMAS_OFFERS.find((o) => o.id === nextId)
+                    : undefined;
                   if (chosenPromo) {
                     setDate(chosenPromo.defaultDate || '');
                     setNotes(chosenPromo.detailNote[lang]);
@@ -331,20 +336,22 @@ export const OrderInquiryModal: React.FC<OrderInquiryModalProps> = ({
                 }}
                 className="w-full bg-[#FAF5E8]/80 border border-[#841F17]/30 focus:border-[#841F17] px-4 py-3.5 text-xs font-medium tracking-[0.12em] uppercase text-[#4A120E] focus:outline-none"
               >
-                <optgroup
-                  label={
-                    lang === 'en'
-                      ? '✦ Christmas Offers'
-                      : '✦ Ofertas de Navidad'
-                  }
-                >
-                  {CHRISTMAS_OFFERS.map((offer) => (
-                    <option key={offer.id} value={offer.id}>
-                      ✦ {offer.name[lang]} · {offer.price[lang]} (Reg.{' '}
-                      {offer.regularPrice})
-                    </option>
-                  ))}
-                </optgroup>
+                {CHRISTMAS_PROMOS_ACTIVE && (
+                  <optgroup
+                    label={
+                      lang === 'en'
+                        ? '✦ Christmas Offers'
+                        : '✦ Ofertas de Navidad'
+                    }
+                  >
+                    {CHRISTMAS_OFFERS.map((offer) => (
+                      <option key={offer.id} value={offer.id}>
+                        ✦ {offer.name[lang]} · {offer.price[lang]} (Reg.{' '}
+                        {offer.regularPrice})
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
                 <optgroup
                   label={
                     lang === 'en' ? 'Regular Collection' : 'Colección Regular'

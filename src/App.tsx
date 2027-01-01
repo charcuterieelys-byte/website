@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { CmsState, Language, Product } from './types/catalog';
 import { BRAND_CONFIG, ORDERS_CLOSURE } from './data/catalog';
+import { CHRISTMAS_PROMOS_ACTIVE } from './data/christmasOffers';
 import { StudioEnvironment } from './components/StudioEnvironment';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -117,15 +118,15 @@ export function App() {
         {/* 1. HERO EXPERIENCE */}
         <Hero lang={lang} onOpenOrderModal={() => handleOpenOrder()} />
 
-        {/* 1B. ORDERS CLOSED NOTICE OR SEASONAL OFFERS */}
+        {/* 1B. ORDERS CLOSED NOTICE OR ACTIVE SEASONAL OFFERS */}
         {ORDERS_CLOSURE.isClosed ? (
           <OrdersClosedBanner lang={lang} />
-        ) : (
+        ) : CHRISTMAS_PROMOS_ACTIVE ? (
           <ChristmasOffersSection
             lang={lang}
             onSelectOffer={(offerId) => handleOpenOrder(offerId)}
           />
-        )}
+        ) : null}
 
         {/* 2. IMMERSIVE PINNED 3D PRODUCT COLLECTION */}
         <ImmersiveCollection

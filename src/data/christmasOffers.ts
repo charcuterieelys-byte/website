@@ -1,6 +1,8 @@
 import { Language } from '../types/catalog';
 import { BRAND_CONFIG } from './catalog';
 
+export const CHRISTMAS_PROMOS_ACTIVE = false;
+
 export interface ChristmasOfferItem {
   id: string;
   slug: string;
@@ -151,5 +153,6 @@ export const CHRISTMAS_OFFERS: ChristmasOfferItem[] = [
 export function getChristmasOfferForProductId(
   productId: string
 ): ChristmasOfferItem | undefined {
+  if (!CHRISTMAS_PROMOS_ACTIVE) return undefined;
   return CHRISTMAS_OFFERS.find((offer) => offer.relatedProductId === productId);
 }

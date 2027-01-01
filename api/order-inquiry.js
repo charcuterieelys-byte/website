@@ -1,4 +1,4 @@
-const ORDERS_CLOSED = true;
+const ORDERS_CLOSED = false;
 const ORDERS_CLOSED_MESSAGE =
   'Los pedidos están cerrados hasta el 31 de diciembre y hasta nuevo aviso.';
 

@@ -2,6 +2,7 @@ import React from 'react';
 import { Lock } from 'lucide-react';
 import { BrandConfigData, Language, Product } from '../types/catalog';
 import { BRAND_CONFIG, ORDERS_CLOSURE, PRODUCTS } from '../data/catalog';
+import { CHRISTMAS_PROMOS_ACTIVE } from '../data/christmasOffers';
 
 interface FooterProps {
   lang: Language;
@@ -77,7 +78,7 @@ export const Footer: React.FC<FooterProps> = ({
               {lang === 'en' ? 'EXPLORE' : 'EXPLORAR'}
             </p>
             <ul className="space-y-3 text-xs font-semibold tracking-[0.18em] uppercase text-[#5A120D]/85">
-              {!ORDERS_CLOSURE.isClosed && (
+              {!ORDERS_CLOSURE.isClosed && CHRISTMAS_PROMOS_ACTIVE && (
                 <li>
                   <a
                     href="#ofertas-navidad"

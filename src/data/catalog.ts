@@ -11,7 +11,7 @@ import { Product, OccasionItem, Language, GalleryItem, BrandConfigData } from '.
  */
 
 export const ORDERS_CLOSURE = {
-  isClosed: true,
+  isClosed: false,
   closedThrough: {
     es: '31 de diciembre',
     en: 'December 31',

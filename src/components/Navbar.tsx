@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, Sparkles, CalendarOff } from 'lucide-react';
 import { Language } from '../types/catalog';
 import { BRAND_CONFIG, ORDERS_CLOSURE } from '../data/catalog';
+import { CHRISTMAS_PROMOS_ACTIVE } from '../data/christmasOffers';
 
 interface NavbarProps {
   lang: Language;
@@ -37,7 +38,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   const navItems: { href: string; label: string; featured?: boolean }[] = [
-    ...(!ORDERS_CLOSURE.isClosed
+    ...(!ORDERS_CLOSURE.isClosed && CHRISTMAS_PROMOS_ACTIVE
       ? [
           {
             href: '#ofertas-navidad',
@@ -74,7 +75,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const showTopRibbon = ORDERS_CLOSURE.isClosed
     ? showNavLogo
-    : showNavLogo && !scrolled;
+    : CHRISTMAS_PROMOS_ACTIVE && showNavLogo && !scrolled;
 
   return (
     <header

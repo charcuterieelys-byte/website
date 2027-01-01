@@ -1,4 +1,5 @@
-const ORDERS_CLOSED = true;
+const ORDERS_CLOSED = false;
+const CHRISTMAS_PROMOS_ACTIVE = false;
 const ORDERS_CLOSED_MESSAGE_ES =
   'Los pedidos y pagos en línea están cerrados hasta el 31 de diciembre y hasta nuevo aviso.';
 const ORDERS_CLOSED_MESSAGE_EN =
@@ -247,11 +248,13 @@ export default async function handler(req, res) {
       customerEmail,
     } = body;
 
-    const promoProduct = SEASONAL_PROMO_PRODUCTS.find(
-      (p) =>
-        (productSlug && p.slug === productSlug) ||
-        (productId && String(p.id) === String(productId))
-    );
+    const promoProduct = CHRISTMAS_PROMOS_ACTIVE
+      ? SEASONAL_PROMO_PRODUCTS.find(
+          (p) =>
+            (productSlug && p.slug === productSlug) ||
+            (productId && String(p.id) === String(productId))
+        )
+      : undefined;
 
     const products = promoProduct ? [] : await loadAuthoritativeProducts();
     const product =
